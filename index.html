@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>9维危险人格测试</title>
+<meta name="description" content="20 道情境题，测出你藏起来的那个危险人格。">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:#fff;color:#3d3d3d;
+  min-height:100dvh;
+  display:flex;justify-content:center;
+}
+.wrap{width:100%;max-width:520px;padding:24px 22px calc(28px + env(safe-area-inset-bottom));}
+.hidden{display:none!important}
+
+/* ---------- 首页 ---------- */
+.hero{padding-top:12vh;text-align:center}
+.hero .kicker{font-size:13px;letter-spacing:.28em;color:#d98fa4;margin-bottom:14px}
+.hero h1{font-size:34px;line-height:1.25;margin:0 0 10px;color:#c25a78;letter-spacing:1px}
+.hero p{font-size:14px;line-height:1.9;color:#999;margin:0 auto 34px;max-width:300px}
+.hero .badge{display:inline-block;font-size:12px;color:#c98ca0;background:#fdeef2;border-radius:999px;padding:6px 14px;margin-bottom:30px}
+.btn{
+  display:block;width:100%;border:0;border-radius:999px;padding:17px;
+  font-size:16.5px;font-weight:600;color:#fff;letter-spacing:1px;
+  background:linear-gradient(135deg,#ec8fa8,#d9678b);
+  box-shadow:0 10px 22px -8px rgba(217,103,139,.65);
+  cursor:pointer;font-family:inherit;
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:#c25a78;border:1.5px solid #f0c4d1;box-shadow:none}
+.btn+.btn{margin-top:12px}
+
+/* ---------- 答题 ---------- */
+.qtop{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#c0a3ac;margin-bottom:10px}
+.bar{height:5px;background:#fbe6ec;border-radius:99px;overflow:hidden;margin-bottom:34px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#f3b3c6,#d9678b);transition:width .28s ease}
+.qtext{font-size:21px;line-height:1.55;font-weight:600;color:#333;margin:0 0 26px;min-height:66px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{
+  text-align:left;width:100%;border:1.5px solid #f1dfe4;background:#fff;border-radius:16px;
+  padding:15px 17px;font-size:15px;line-height:1.5;color:#4a4a4a;font-family:inherit;cursor:pointer;
+  transition:background .15s,border-color .15s,transform .1s;
+}
+.opt:active{transform:scale(.985);background:#fdf3f6;border-color:#eec2d0}
+.opt.sel{background:#fdeef2;border-color:#e79ab2;color:#b74e6d}
+
+/* ---------- 结果 ---------- */
+#resultCard{width:100%;display:block;border-radius:18px;box-shadow:0 16px 40px -18px rgba(200,110,140,.5)}
+.ract{margin-top:18px}
+.hint{font-size:12px;color:#c3a9b2;text-align:center;margin-top:14px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 首页 -->
+  <section id="intro" class="hero">
+    <div class="kicker">DANGER PERSONALITY</div>
+    <h1>你藏起来的那张脸</h1>
+    <p>20 道情境题。<br>不用想，第一反应就行。<br>我们会告诉你，你隐藏起来的危险人格是哪一种。</p>
+    <div class="badge">9 个维度 · 约 2 分钟</div>
+    <button class="btn" id="startBtn">开始测试</button>
+  </section>
+
+  <!-- 答题 -->
+  <section id="quiz" class="hidden">
+    <div class="qtop"><span id="qnum">第 1 题 / 20</span><span id="qleft">还剩 20 题</span></div>
+    <div class="bar"><i id="qbar"></i></div>
+    <h2 class="qtext" id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <!-- 结果 -->
+  <section id="result" class="hidden">
+    <canvas id="resultCard"></canvas>
+    <div class="ract">
+      <button class="btn" id="saveBtn">保存图片</button>
+      <button class="btn ghost" id="againBtn">再测一次</button>
+    </div>
+    <div class="hint">长按图片也能直接存到相册</div>
+  </section>
+
+</div>
+
+<script>
+"use strict";
+
+/* ================= 维度 ================= */
+var DIMS = [
+  { id:"yandere", name:"病娇" },
+  { id:"msub",    name:"抖M" },
+  { id:"selfharm",name:"自虐狂" },
+  { id:"control", name:"控制狂" },
+  { id:"rage",    name:"暴走人格" },
+  { id:"npd",     name:"NPD", long:"NPD（自恋型）" },
+  { id:"bpd",     name:"BPD", long:"BPD（边缘型）" },
+  { id:"schemer", name:"腹黑怪" },
+  { id:"paranoid",name:"偏执型" }
+];
+
+var QUOTES = {
+  yandere: "你是我的，只能是我的。别人看一眼，都不行。",
+  msub:    "再骂两句吧，我还能再撑一会儿。",
+  selfharm:"没事，我不疼。我习惯了。",
+  control: "我不是不信你，我是不信这个世界。",
+  rage:    "我数到三。一。二。",
+  npd:     "他们不懂我，是因为他们够不着。",
+  bpd:     "你别走，我马上就好。我真的马上就好。",
+  schemer: "我祝你顺利。真心的。",
+  paranoid:"不是我多心。是他们真的在说我。"
+};
+
+/* ================= 题库 ================= */
+/* w 里的数字是这一项加几分 */
+var QUESTIONS = [
+  { q:"半夜十二点，对象发来一句「睡了吗」，你：",
+    o:[
+      { t:"秒回：在，一直等你。",            w:{yandere:2, bpd:1} },
+      { t:"已读，两小时后才回：刚看到。",      w:{control:2, schemer:1} },
+      { t:"直接打语音过去。",                w:{bpd:2, rage:1} },
+      { t:"回「睡了」，然后盯着对话框发呆。",  w:{yandere:1, selfharm:2} }
+    ]},
+  { q:"一群人聊天，你的话被跳过去了，没人接：",
+    o:[
+      { t:"提高音量，再说一遍。",            w:{npd:2, rage:1} },
+      { t:"笑着低头玩手机，回家默默删好友。",  w:{schemer:2, selfharm:1} },
+      { t:"事后单独问一个人：我刚是不是说错了？", w:{bpd:2, paranoid:1} },
+      { t:"心里记下，下次不来了。",          w:{paranoid:2, schemer:1} }
+    ]},
+  { q:"有人夸你「你好厉害」：",
+    o:[
+      { t:"还行吧，其实我还能更好。",          w:{npd:2} },
+      { t:"没有没有，运气好而已。",            w:{msub:2, selfharm:1} },
+      { t:"你也是，你比我厉害多了。",          w:{schemer:1, control:1} },
+      { t:"开心一整天，反复看那条消息。",      w:{bpd:1, selfharm:1, npd:1} }
+    ]},
+  { q:"对象和异性朋友出去，没提前跟你说：",
+    o:[
+      { t:"翻他手机，翻到底。",              w:{yandere:2, control:2} },
+      { t:"不吵，但从此刻起记上一笔。",        w:{schemer:2, paranoid:1} },
+      { t:"当场就炸。",                      w:{rage:2, bpd:1} },
+      { t:"说「你去吧」，然后一个人哭。",      w:{selfharm:2, msub:1} }
+    ]},
+  { q:"老板在群里 @ 你，指出一个错：",
+    o:[
+      { t:"立刻道歉，马上加班改好。",          w:{msub:2, selfharm:1} },
+      { t:"嘴上说收到，心里骂了八百遍。",      w:{schemer:2} },
+      { t:"逐条反驳，证据备齐。",              w:{rage:1, npd:1, control:1} },
+      { t:"反复想到凌晨三点。",                w:{paranoid:2, bpd:1} }
+    ]},
+  { q:"你发现有人在背后说你：",
+    o:[
+      { t:"直接找上门当面问。",                w:{rage:2} },
+      { t:"表面一切如常，悄悄断联。",          w:{schemer:2} },
+      { t:"非要他当面说清楚，为什么。",        w:{yandere:1, bpd:1, control:1} },
+      { t:"「果然，所有人都这样。」",          w:{paranoid:2, selfharm:1} }
+    ]},
+  { q:"排队被人插了队：",
+    o:[
+      { t:"立刻出声。",                      w:{rage:2} },
+      { t:"忍了，回家越想越气。",              w:{selfharm:1, paranoid:1} },
+      { t:"礼貌提醒，但是盯着他。",            w:{control:2} },
+      { t:"算了，我本来也不重要。",            w:{selfharm:2, msub:1} }
+    ]},
+  { q:"对象发来一句「我们聊聊」：",
+    o:[
+      { t:"立刻脑补完分手全过程。",            w:{bpd:2, paranoid:1} },
+      { t:"好啊，聊什么，先把逻辑理清。",      w:{control:2} },
+      { t:"「你是不是不爱我了？」",            w:{yandere:2, bpd:1} },
+      { t:"不回，等他先开口。",                w:{schemer:1, selfharm:1} }
+    ]},
+  { q:"你发了条朋友圈，两小时零赞：",
+    o:[
+      { t:"删掉。",                          w:{selfharm:2, bpd:1} },
+      { t:"他们是不是联合起来不理我。",        w:{paranoid:2} },
+      { t:"再发一条更炸的。",                  w:{npd:2} },
+      { t:"无所谓，我发给自己看的。",          w:{schemer:1} }
+    ]},
+  { q:"有人当着你的面夸你讨厌的人：",
+    o:[
+      { t:"笑着附和，心里记账。",              w:{schemer:2} },
+      { t:"当场反驳。",                      w:{rage:2, npd:1} },
+      { t:"回去反复琢磨他什么意思。",          w:{paranoid:2} },
+      { t:"「是，我确实不如他。」",            w:{selfharm:2, msub:1} }
+    ]},
+  { q:"你觉得最爽的一刻是：",
+    o:[
+      { t:"他眼里只有我一个人。",              w:{yandere:2, bpd:1} },
+      { t:"所有人都听我的。",                  w:{control:2, npd:1} },
+      { t:"有人骂我，但是为我好。",            w:{msub:2} },
+      { t:"看着对手一步步走进我布好的局。",    w:{schemer:2} }
+    ]},
+  { q:"吵架时你的经典操作：",
+    o:[
+      { t:"摔东西。",                        w:{rage:2} },
+      { t:"冷暴力，等他先低头。",              w:{control:2, schemer:1} },
+      { t:"哭着说「那你走吧」，然后抱住他。",  w:{bpd:2, yandere:1} },
+      { t:"先道歉，再躲起来自己难过。",        w:{selfharm:2, msub:1} }
+    ]},
+  { q:"有人对你说「你想太多了」：",
+    o:[
+      { t:"更确信自己想得没错。",              w:{paranoid:2} },
+      { t:"「对，是我有病。」",                w:{selfharm:2, msub:1} },
+      { t:"立刻炸：「你才想太多。」",          w:{rage:2} },
+      { t:"微笑说好，回头把他名字划掉。",      w:{schemer:2} }
+    ]},
+  { q:"一个人待着的时候，你最常：",
+    o:[
+      { t:"反复回放今天说过的每一句话。",      w:{paranoid:1, selfharm:1} },
+      { t:"幻想有人只爱我一个，该多好。",      w:{yandere:2, bpd:1} },
+      { t:"计划明天怎么让所有人满意。",        w:{control:1, msub:1} },
+      { t:"在脑子里造一个完美的自己。",        w:{npd:2} }
+    ]},
+  { q:"你被拒绝了：",
+    o:[
+      { t:"再问一次，问到答应为止。",          w:{yandere:1, control:1, rage:1} },
+      { t:"「行，我知道了。」然后消失。",      w:{schemer:2, paranoid:1} },
+      { t:"果然是我还不够好。",                w:{selfharm:2, msub:1} },
+      { t:"马上找下一个人证明自己。",          w:{npd:2, bpd:1} }
+    ]},
+  { q:"你手机里照片最多的是：",
+    o:[
+      { t:"对方的照片，几千张。",              w:{yandere:2} },
+      { t:"自己的自拍。",                    w:{npd:2} },
+      { t:"聊天记录截图。",                    w:{paranoid:2, control:1} },
+      { t:"几乎没有，我不留证据。",            w:{schemer:2} }
+    ]},
+  { q:"有人对你说「你太敏感了」：",
+    o:[
+      { t:"「我就是这样，你不喜欢就算了。」",  w:{bpd:2, rage:1} },
+      { t:"「对，我知道，我在改。」",          w:{msub:2, selfharm:1} },
+      { t:"记下这句话，以后慢慢还。",          w:{schemer:2} },
+      { t:"开始怀疑他到底在暗示什么。",        w:{paranoid:2} }
+    ]},
+  { q:"你最怕的是：",
+    o:[
+      { t:"被抛弃。",                        w:{bpd:2, yandere:1} },
+      { t:"失去控制。",                      w:{control:2} },
+      { t:"被看穿。",                        w:{schemer:2} },
+      { t:"被当成一个普通人。",                w:{npd:2} }
+    ]},
+  { q:"深夜里你最容易做的事：",
+    o:[
+      { t:"翻他的社交账号，从三年前翻起。",    w:{yandere:2, paranoid:1} },
+      { t:"删光所有动态，再重新发。",          w:{bpd:2, selfharm:1} },
+      { t:"写一份明天要完成的任务清单。",      w:{control:2} },
+      { t:"对着镜子练表情。",                  w:{npd:1, schemer:1} }
+    ]},
+  { q:"最后一题，你现在最想：",
+    o:[
+      { t:"立刻去试探他。",                    w:{yandere:2, control:1} },
+      { t:"把这篇测试转给某个人。",            w:{schemer:1, npd:1} },
+      { t:"找个地方大哭一场。",                w:{bpd:1, selfharm:2} },
+      { t:"什么都不做，等他们自己乱。",        w:{schemer:2, paranoid:1} }
+    ]}
+];
+
+/* 每个维度的理论满分（每题取该项最大权重求和） */
+var MAX = {};
+DIMS.forEach(function(d){ MAX[d.id] = 0; });
+QUESTIONS.forEach(function(q){
+  DIMS.forEach(function(d){
+    var m = 0;
+    q.o.forEach(function(o){ if (o.w[d.id] && o.w[d.id] > m) m = o.w[d.id]; });
+    MAX[d.id] += m;
+  });
+});
+
+/* ================= 状态 ================= */
+var idx = 0;
+var answers = [];
+var result = null;
+
+var $ = function(id){ return document.getElementById(id); };
+
+function show(name){
+  ["intro","quiz","result"].forEach(function(n){ $(n).classList.add("hidden"); });
+  $(name).classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+/* ================= 答题 ================= */
+function renderQ(){
+  var q = QUESTIONS[idx];
+  $("qnum").textContent = "第 " + (idx+1) + " 题 / " + QUESTIONS.length;
+  $("qleft").textContent = "还剩 " + (QUESTIONS.length-idx) + " 题";
+  $("qbar").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("qtext").textContent = q.q;
+  var box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach(function(o, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.type = "button";
+    b.textContent = o.t;
+    b.onclick = function(){ pick(i); };
+    box.appendChild(b);
+  });
+}
+
+function pick(i){
+  var btns = $("opts").children;
+  for (var k = 0; k < btns.length; k++) btns[k].classList.remove("sel");
+  btns[i].classList.add("sel");
+  answers[idx] = i;
+  setTimeout(function(){
+    if (idx < QUESTIONS.length - 1){ idx++; renderQ(); }
+    else { finish(); }
+  }, 170);
+}
+
+/* ================= 计分 ================= */
+function score(){
+  var raw = {};
+  DIMS.forEach(function(d){ raw[d.id] = 0; });
+  answers.forEach(function(ans, qi){
+    var w = QUESTIONS[qi].o[ans].w;
+    for (var k in w){ if (raw[k] != null) raw[k] += w[k]; }
+  });
+  // 归一化：相对该维度理论满分，再抬一点基数，避免全是 0
+  var pct = {};
+  DIMS.forEach(function(d){
+    var p = raw[d.id] / (MAX[d.id] || 1);
+    pct[d.id] = Math.round(Math.min(100, Math.max(6, p * 115)));
+  });
+  var rank = DIMS.map(function(d){ return { id:d.id, name:d.name, v:pct[d.id] }; })
+                 .sort(function(a,b){ return b.v - a.v; });
+  return { pct:pct, rank:rank };
+}
+
+function finish(){
+  result = score();
+  show("result");
+  drawCard(result);
+}
+
+/* ================= 画结果卡 ================= */
+function roundRect(c,x,y,w,h,r){
+  r = Math.min(r, w/2, h/2);
+  c.beginPath();
+  c.moveTo(x+r,y);
+  c.arcTo(x+w,y,x+w,y+h,r);
+  c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y+h,x,y,r);
+  c.arcTo(x,y,x+w,y,r);
+  c.closePath();
+}
+
+var PALETTE = ["#e05c7e","#e8883f","#4ea1e0","#8b6fd4","#3fae8f","#d4517a","#c9a227","#6a7ee0","#d9724a"];
+
+function drawCard(res){
+  var W = 750, H = 1342;
+  var cv = $("resultCard");
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = W * dpr;
+  cv.height = H * dpr;
+  cv.style.width = "100%";
+  cv.style.height = "auto";
+  var c = cv.getContext("2d");
+  c.setTransform(dpr,0,0,dpr,0,0);
+
+  var main = res.rank[0], second = res.rank[1], third = res.rank[2];
+
+  // 外层卡片
+  var g0 = c.createLinearGradient(0,0,0,H);
+  g0.addColorStop(0,"#fad6e0");
+  g0.addColorStop(1,"#f4bfd0");
+  roundRect(c,0,0,W,H,44);
+  c.fillStyle = g0; c.fill();
+
+  // 顶部说明
+  c.fillStyle = "#b9808f";
+  c.font = "30px -apple-system,'PingFang SC',sans-serif";
+  c.textAlign = "center";
+  c.fillText("你隐藏起来的危险人格居然是", W/2, 96);
+
+  // 内层卡
+  var g1 = c.createLinearGradient(80,130,670,560);
+  g1.addColorStop(0,"#e98fa7");
+  g1.addColorStop(1,"#d9718d");
+  roundRect(c,44,136,W-88,442,34);
+  c.fillStyle = g1; c.fill();
+
+  // 人格名
+  c.fillStyle = "#ffffff";
+  c.font = "bold 82px -apple-system,'PingFang SC',sans-serif";
+  c.textAlign = "center";
+  c.fillText(main.name.replace(/（.*?）/,""), W/2, 268);
+
+  // 两个标签
+  var tags = [second.name.replace(/（.*?）/,""), third.name.replace(/（.*?）/,"")];
+  c.font = "28px -apple-system,'PingFang SC',sans-serif";
+  var tw = tags.map(function(t){ return c.measureText(t).width + 56; });
+  var gap = 18, total = tw[0] + tw[1] + gap, sx = (W - total)/2;
+  tags.forEach(function(t,i){
+    roundRect(c, sx, 306, tw[i], 58, 29);
+    c.fillStyle = "rgba(255,255,255,0.24)"; c.fill();
+    c.fillStyle = "#ffffff";
+    c.fillText(t, sx + tw[i]/2, 345);
+    sx += tw[i] + gap;
+  });
+
+  // 主 + 副 公式
+  c.font = "27px -apple-system,'PingFang SC',sans-serif";
+  c.fillStyle = "rgba(255,255,255,0.92)";
+  c.fillText(main.name.replace(/（.*?）/,"") + "（主） + " +
+              tags[0] + " + " + tags[1], W/2, 420);
+
+  // 台词框
+  roundRect(c, 84, 452, W-168, 100, 16);
+  c.fillStyle = "rgba(255,255,255,0.20)"; c.fill();
+  c.fillStyle = "#ffffff";
+  c.font = "26px -apple-system,'PingFang SC',sans-serif";
+  var quote = "「" + QUOTES[main.id] + "」";
+  wrapText(c, quote, W/2, 500, W-190, 38, 2);
+
+  // 雷达卡
+  roundRect(c, 44, 612, W-88, 646, 34);
+  c.fillStyle = "#ffffff"; c.fill();
+
+  c.fillStyle = "#5a5a5a";
+  c.font = "bold 28px -apple-system,'PingFang SC',sans-serif";
+  c.textAlign = "center";
+  c.fillText("9维人格雷达", W/2, 676);
+
+  drawRadar(c, W/2, 990, 205, res);
+
+  // 底部
+  c.fillStyle = "rgba(255,255,255,0.9)";
+  c.font = "20px -apple-system,'PingFang SC',sans-serif";
+  c.textAlign = "center";
+  c.fillText("9 个维度 · 20 道情境题", W/2, H - 34);
+}
+
+function wrapText(c, text, cx, y, maxW, lineH, maxLines){
+  var chars = text.split("");
+  var lines = [], cur = "";
+  for (var i=0;i<chars.length;i++){
+    var test = cur + chars[i];
+    if (c.measureText(test).width > maxW && cur){
+      lines.push(cur); cur = chars[i];
+      if (lines.length === maxLines - 1){ break; }
+    } else cur = test;
+  }
+  if (lines.length < maxLines) lines.push(cur);
+  var startY = y - (lines.length-1) * lineH / 2;
+  for (var j=0;j<lines.length;j++){
+    c.fillText(lines[j], cx, startY + j*lineH);
+  }
+}
+
+function drawRadar(c, cx, cy, R, res){
+  var n = DIMS.length;
+  var start = -Math.PI/2;
+  function pt(i, ratio){
+    var a = start + i * 2*Math.PI/n;
+    return [cx + Math.cos(a)*R*ratio, cy + Math.sin(a)*R*ratio];
+  }
+  // 网格
+  [0.2,0.4,0.6,0.8,1].forEach(function(k){
+    c.beginPath();
+    for (var i=0;i<n;i++){
+      var p = pt(i,k);
+      i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1]);
+    }
+    c.closePath();
+    c.strokeStyle = "#f0e2e7"; c.lineWidth = 1; c.stroke();
+  });
+  // 辐条
+  for (var i=0;i<n;i++){
+    var p = pt(i,1);
+    c.beginPath(); c.moveTo(cx,cy); c.lineTo(p[0],p[1]);
+    c.strokeStyle = "#f4e7ec"; c.lineWidth = 1; c.stroke();
+  }
+  // 刻度
+  c.fillStyle = "#c9b4bc";
+  c.font = "17px -apple-system,'PingFang SC',sans-serif";
+  c.textAlign = "center";
+  [0.2,0.4,0.6,0.8,1].forEach(function(k){
+    c.fillText(String(Math.round(k*100)), cx, cy - R*k + 40);
+  });
+  // 数据面
+  c.beginPath();
+  DIMS.forEach(function(d,i){
+    var p = pt(i, (res.pct[d.id]||0)/100);
+    i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1]);
+  });
+  c.closePath();
+  c.fillStyle = "rgba(231,140,166,0.42)"; c.fill();
+  c.strokeStyle = "#dd7b97"; c.lineWidth = 2.5; c.stroke();
+  // 点
+  DIMS.forEach(function(d,i){
+    var p = pt(i, (res.pct[d.id]||0)/100);
+    c.beginPath(); c.arc(p[0],p[1],7,0,Math.PI*2);
+    c.fillStyle = PALETTE[i % PALETTE.length]; c.fill();
+    c.lineWidth = 2; c.strokeStyle = "#fff"; c.stroke();
+  });
+  // 轴标签
+  c.font = "18px -apple-system,'PingFang SC',sans-serif";
+  c.fillStyle = "#6b6b6b";
+  DIMS.forEach(function(d,i){
+    var a = start + i * 2*Math.PI/n;
+    var lx = cx + Math.cos(a)*(R+42);
+    var ly = cy + Math.sin(a)*(R+42);
+    c.textAlign = Math.abs(Math.cos(a)) < 0.2 ? "center" : (Math.cos(a) > 0 ? "left" : "right");
+    c.textBaseline = "middle";
+    c.fillText(d.name, lx, ly);
+  });
+  c.textBaseline = "alphabetic";
+}
+
+/* ================= 按钮 ================= */
+$("startBtn").onclick = function(){
+  idx = 0; answers = [];
+  show("quiz"); renderQ();
+};
+$("againBtn").onclick = function(){
+  idx = 0; answers = [];
+  show("intro");
+};
+$("saveBtn").onclick = function(){
+  var cv = $("resultCard");
+  var a = document.createElement("a");
+  a.download = "危险人格_" + (result ? result.rank[0].name.replace(/（.*?）/,"") : "结果") + ".png";
+  a.href = cv.toDataURL("image/png");
+  a.click();
+};
+</script>
+</body>
+</html>
