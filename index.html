@@ -79,9 +79,10 @@ body{
     <canvas id="resultCard"></canvas>
     <div class="ract">
       <button class="btn" id="saveBtn">保存图片</button>
+      <button class="btn" id="shareBtn">分享给朋友</button>
       <button class="btn ghost" id="againBtn">再测一次</button>
     </div>
-    <div class="hint">长按图片也能直接存到相册</div>
+    <div class="hint">长按图片也能直接存到相册<br>本测试仅供娱乐，不构成任何心理诊断</div>
   </section>
 
 </div>
@@ -91,27 +92,40 @@ body{
 
 /* ================= 维度 ================= */
 var DIMS = [
-  { id:"yandere", name:"病娇" },
-  { id:"msub",    name:"抖M" },
-  { id:"selfharm",name:"自虐狂" },
-  { id:"control", name:"控制狂" },
-  { id:"rage",    name:"暴走人格" },
-  { id:"npd",     name:"NPD", long:"NPD（自恋型）" },
-  { id:"bpd",     name:"BPD", long:"BPD（边缘型）" },
-  { id:"schemer", name:"腹黑怪" },
-  { id:"paranoid",name:"偏执型" }
+  { id:"yandere", name:"病娇",       short:"病娇" },
+  { id:"msub",    name:"逆来顺受型", short:"忍让" },
+  { id:"selfharm",name:"自我消耗型", short:"内耗" },
+  { id:"control", name:"控制狂",     short:"控制" },
+  { id:"rage",    name:"暴走人格",   short:"暴走" },
+  { id:"npd",     name:"自恋型",     short:"自恋" },
+  { id:"bpd",     name:"过山车型",   short:"过山车" },
+  { id:"schemer", name:"腹黑怪",     short:"腹黑" },
+  { id:"paranoid",name:"偏执型",     short:"偏执" }
 ];
 
 var QUOTES = {
   yandere: "你是我的，只能是我的。别人看一眼，都不行。",
   msub:    "再骂两句吧，我还能再撑一会儿。",
-  selfharm:"没事，我不疼。我习惯了。",
+  selfharm:"我没事的，你先忙你的。",
   control: "我不是不信你，我是不信这个世界。",
   rage:    "我数到三。一。二。",
   npd:     "他们不懂我，是因为他们够不着。",
   bpd:     "你别走，我马上就好。我真的马上就好。",
   schemer: "我祝你顺利。真心的。",
   paranoid:"不是我多心。是他们真的在说我。"
+};
+
+/* 每个维度一段解析：为什么会这样 + 怎么和解（60-80 字） */
+var ANALYSIS = {
+  yandere: "你怕的不是失去，是失去的过程没被看见。手抓得太紧，是因为没人教过你松开也不会掉。试着一个人待一整天，什么都不查、什么都不问。",
+  msub:    "你习惯先低头，因为低头比解释省事。你不是没脾气，是把脾气全用在自己身上了。下次不舒服的第一秒就说出来，哪怕只有一个字。",
+  selfharm:"你总先接住别人的情绪，再接住自己的，然后发现没地方放。你觉得自己不重要，所以总在等别人先开口。先给自己留一件小事，只为你自己。",
+  control: "你要的不是服从，是确定。不确定比失控还难受，所以你宁愿先动手把一切都摆好。挑一件小事完全交出去，看它塌不塌——大概率不塌。",
+  rage:    "你不是易怒，是长期憋着。炸的那一下，是替那个一直忍着的人出气。在爆炸前给自己十秒，用这十秒离开现场，而不是开火。",
+  npd:     "被夸的时候你最安心，被忽视的时候最慌。你不需要很多人喜欢你，只需要一个人真的看见你。找一个能当面说你不好、你还不跑的人。",
+  bpd:     "你的情绪是急坡，不是毛病。上一秒天堂下一秒地狱，是因为你把全部身家押在一件事上。多留几条腿——工作、朋友、爱好，别只留一条。",
+  schemer: "你记得每一次不公平，只是不说。把账记在心里，是因为当面对质太脆弱。试着把一笔小账当面结清，你会发现没你想的那么糟。",
+  paranoid:"你不是多心，你是太会观察。只是观察完，你总往最难受的方向解释。下次先问一句，再下结论——大概率问完就散了。"
 };
 
 /* ================= 题库 ================= */
@@ -353,7 +367,7 @@ function roundRect(c,x,y,w,h,r){
 var PALETTE = ["#e05c7e","#e8883f","#4ea1e0","#8b6fd4","#3fae8f","#d4517a","#c9a227","#6a7ee0","#d9724a"];
 
 function drawCard(res){
-  var W = 750, H = 1342;
+  var W = 750, H = 1600;
   var cv = $("resultCard");
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = W * dpr;
@@ -363,7 +377,9 @@ function drawCard(res){
   var c = cv.getContext("2d");
   c.setTransform(dpr,0,0,dpr,0,0);
 
+  var F = "-apple-system,'PingFang SC',sans-serif";
   var main = res.rank[0], second = res.rank[1], third = res.rank[2];
+  var t2 = second.name, t3 = third.name;
 
   // 外层卡片
   var g0 = c.createLinearGradient(0,0,0,H);
@@ -374,66 +390,73 @@ function drawCard(res){
 
   // 顶部说明
   c.fillStyle = "#b9808f";
-  c.font = "30px -apple-system,'PingFang SC',sans-serif";
+  c.font = "30px " + F;
   c.textAlign = "center";
   c.fillText("你隐藏起来的危险人格居然是", W/2, 96);
 
   // 内层卡
-  var g1 = c.createLinearGradient(80,130,670,560);
+  var g1 = c.createLinearGradient(80,130,670,790);
   g1.addColorStop(0,"#e98fa7");
   g1.addColorStop(1,"#d9718d");
-  roundRect(c,44,136,W-88,442,34);
+  roundRect(c,44,136,W-88,654,34);
   c.fillStyle = g1; c.fill();
 
   // 人格名
   c.fillStyle = "#ffffff";
-  c.font = "bold 82px -apple-system,'PingFang SC',sans-serif";
-  c.textAlign = "center";
-  c.fillText(main.name.replace(/（.*?）/,""), W/2, 268);
+  c.font = "bold 80px " + F;
+  c.fillText(main.name, W/2, 262);
 
   // 两个标签
-  var tags = [second.name.replace(/（.*?）/,""), third.name.replace(/（.*?）/,"")];
-  c.font = "28px -apple-system,'PingFang SC',sans-serif";
+  var tags = [t2, t3];
+  c.font = "28px " + F;
   var tw = tags.map(function(t){ return c.measureText(t).width + 56; });
   var gap = 18, total = tw[0] + tw[1] + gap, sx = (W - total)/2;
-  tags.forEach(function(t,i){
-    roundRect(c, sx, 306, tw[i], 58, 29);
+  tags.forEach(function(t, i){
+    roundRect(c, sx, 300, tw[i], 58, 29);
     c.fillStyle = "rgba(255,255,255,0.24)"; c.fill();
     c.fillStyle = "#ffffff";
-    c.fillText(t, sx + tw[i]/2, 345);
+    c.fillText(t, sx + tw[i]/2, 339);
     sx += tw[i] + gap;
   });
 
-  // 主 + 副 公式
-  c.font = "27px -apple-system,'PingFang SC',sans-serif";
+  // 公式
+  c.font = "27px " + F;
   c.fillStyle = "rgba(255,255,255,0.92)";
-  c.fillText(main.name.replace(/（.*?）/,"") + "（主） + " +
-              tags[0] + " + " + tags[1], W/2, 420);
+  c.fillText(main.name + "（主） + " + t2 + " + " + t3, W/2, 414);
 
-  // 台词框
-  roundRect(c, 84, 452, W-168, 100, 16);
+  // 台词
+  roundRect(c, 84, 448, W-168, 96, 16);
   c.fillStyle = "rgba(255,255,255,0.20)"; c.fill();
   c.fillStyle = "#ffffff";
-  c.font = "26px -apple-system,'PingFang SC',sans-serif";
-  var quote = "「" + QUOTES[main.id] + "」";
-  wrapText(c, quote, W/2, 500, W-190, 38, 2);
+  c.font = "26px " + F;
+  wrapText(c, "「" + QUOTES[main.id] + "」", W/2, 496, W-190, 38, 2);
+
+  // 解析
+  c.fillStyle = "rgba(255,255,255,0.96)";
+  c.font = "24px " + F;
+  wrapText(c, ANALYSIS[main.id] || "", W/2, 660, 590, 38, 4);
 
   // 雷达卡
-  roundRect(c, 44, 612, W-88, 646, 34);
+  roundRect(c, 44, 830, W-88, 646, 34);
   c.fillStyle = "#ffffff"; c.fill();
 
   c.fillStyle = "#5a5a5a";
-  c.font = "bold 28px -apple-system,'PingFang SC',sans-serif";
-  c.textAlign = "center";
-  c.fillText("9维人格雷达", W/2, 676);
+  c.font = "bold 28px " + F;
+  c.fillText("9维人格雷达", W/2, 894);
 
-  drawRadar(c, W/2, 990, 205, res);
+  drawRadar(c, W/2, 1208, 205, res);
 
-  // 底部
-  c.fillStyle = "rgba(255,255,255,0.9)";
-  c.font = "20px -apple-system,'PingFang SC',sans-serif";
+  // 署名 + 链接
   c.textAlign = "center";
-  c.fillText("9 个维度 · 20 道情境题", W/2, H - 34);
+  c.textBaseline = "alphabetic";
+  c.fillStyle = "#a8657a";
+  c.font = "bold 26px " + F;
+  c.fillText("@zhuzhuAnnie · 9维危险人格测试", W/2, 1520);
+  c.fillStyle = "#bf8b9c";
+  c.font = "23px " + F;
+  c.fillText("zhuzhuannie.github.io/personality-test", W/2, 1562);
+
+  c.textAlign = "left";
 }
 
 function wrapText(c, text, cx, y, maxW, lineH, maxLines){
@@ -508,7 +531,7 @@ function drawRadar(c, cx, cy, R, res){
     var ly = cy + Math.sin(a)*(R+42);
     c.textAlign = Math.abs(Math.cos(a)) < 0.2 ? "center" : (Math.cos(a) > 0 ? "left" : "right");
     c.textBaseline = "middle";
-    c.fillText(d.name, lx, ly);
+    c.fillText(d.short || d.name, lx, ly);
   });
   c.textBaseline = "alphabetic";
 }
@@ -522,6 +545,25 @@ $("againBtn").onclick = function(){
   idx = 0; answers = [];
   show("intro");
 };
+$("shareBtn").onclick = function(){
+  var url = "https://zhuzhuannie.github.io/personality-test/";
+  var nm = result ? result.rank[0].name : "";
+  if (navigator.share) {
+    navigator.share({ title: "9维危险人格测试", text: "我测出来是" + nm + "，你试试", url: url }).catch(function(){});
+    return;
+  }
+  var done = function(){
+    var b = $("shareBtn"), old = b.textContent;
+    b.textContent = "链接已复制 ✓";
+    setTimeout(function(){ b.textContent = old; }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done, function(){ window.prompt("复制链接发给朋友：", url); });
+  } else {
+    window.prompt("复制链接发给朋友：", url);
+  }
+};
+
 $("saveBtn").onclick = function(){
   var cv = $("resultCard");
   var a = document.createElement("a");
