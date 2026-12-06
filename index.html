@@ -48,6 +48,13 @@ body{
 .opt:active{transform:scale(.985);background:#fdf3f6;border-color:#eec2d0}
 .opt.sel{background:#fdeef2;border-color:#e79ab2;color:#b74e6d}
 
+.skip{
+  display:block; width:100%; margin:22px 0 0; padding:8px; background:none; border:0;
+  color:#c2a9b2; font-size:13px; font-family:inherit; cursor:pointer; letter-spacing:.5px;
+}
+.skip:active{color:#a98d97}
+.skip[disabled]{opacity:.35}
+
 /* ---------- 结果 ---------- */
 #resultCard{width:100%;display:block;border-radius:18px;box-shadow:0 16px 40px -18px rgba(200,110,140,.5)}
 .ract{margin-top:18px}
@@ -72,6 +79,7 @@ body{
     <div class="bar"><i id="qbar"></i></div>
     <h2 class="qtext" id="qtext"></h2>
     <div class="opts" id="opts"></div>
+    <button class="skip" id="skipBtn" type="button">以上都不像 ›</button>
   </section>
 
   <!-- 结果 -->
@@ -170,145 +178,174 @@ var MAIN_TIP = {
 /* ================= 题库 ================= */
 /* w 里的数字是这一项加几分 */
 var QUESTIONS = [
+  /* ---------- 亲密 ---------- */
   { q:"半夜十二点，对象发来一句「睡了吗」，你：",
     o:[
-      { t:"秒回：在，一直等你。",            w:{yandere:2, bpd:1} },
-      { t:"已读，两小时后才回：刚看到。",      w:{control:2, schemer:1} },
-      { t:"直接打语音过去。",                w:{bpd:2, rage:1} },
-      { t:"回「睡了」，然后盯着对话框发呆。",  w:{yandere:1, selfharm:2} }
-    ]},
-  { q:"一群人聊天，你的话被跳过去了，没人接：",
-    o:[
-      { t:"提高音量，再说一遍。",            w:{npd:2, rage:1} },
-      { t:"笑着低头玩手机，回家默默删好友。",  w:{schemer:2, selfharm:1} },
-      { t:"事后单独问一个人：我刚是不是说错了？", w:{bpd:2, paranoid:1} },
-      { t:"心里记下，下次不来了。",          w:{paranoid:2, schemer:1} }
-    ]},
-  { q:"有人夸你「你好厉害」：",
-    o:[
-      { t:"还行吧，其实我还能更好。",          w:{npd:2} },
-      { t:"没有没有，运气好而已。",            w:{msub:2, selfharm:1} },
-      { t:"你也是，你比我厉害多了。",          w:{schemer:1, control:1} },
-      { t:"开心一整天，反复看那条消息。",      w:{bpd:1, selfharm:1, npd:1} }
+      { t:"秒回：在，一直等你。",              w:{yandere:2, bpd:1} },
+      { t:"已读，两小时后才回：刚看到。",        w:{control:2, schemer:1} },
+      { t:"直接打语音过去。",                  w:{bpd:2, rage:1} },
+      { t:"回「睡了」，然后盯着对话框发呆。",    w:{yandere:1, selfharm:2} },
+      { t:"手机一扣，明天再说。",              w:{control:1, msub:1} }
     ]},
   { q:"对象和异性朋友出去，没提前跟你说：",
     o:[
-      { t:"翻他手机，翻到底。",              w:{yandere:2, control:2} },
-      { t:"不吵，但从此刻起记上一笔。",        w:{schemer:2, paranoid:1} },
-      { t:"当场就炸。",                      w:{rage:2, bpd:1} },
-      { t:"说「你去吧」，然后一个人哭。",      w:{selfharm:2, msub:1} }
-    ]},
-  { q:"老板在群里 @ 你，指出一个错：",
-    o:[
-      { t:"立刻道歉，马上加班改好。",          w:{msub:2, selfharm:1} },
-      { t:"嘴上说收到，心里骂了八百遍。",      w:{schemer:2} },
-      { t:"逐条反驳，证据备齐。",              w:{rage:1, npd:1, control:1} },
-      { t:"反复想到凌晨三点。",                w:{paranoid:2, bpd:1} }
-    ]},
-  { q:"你发现有人在背后说你：",
-    o:[
-      { t:"直接找上门当面问。",                w:{rage:2} },
-      { t:"表面一切如常，悄悄断联。",          w:{schemer:2} },
-      { t:"非要他当面说清楚，为什么。",        w:{yandere:1, bpd:1, control:1} },
-      { t:"「果然，所有人都这样。」",          w:{paranoid:2, selfharm:1} }
-    ]},
-  { q:"排队被人插了队：",
-    o:[
-      { t:"立刻出声。",                      w:{rage:2} },
-      { t:"忍了，回家越想越气。",              w:{selfharm:1, paranoid:1} },
-      { t:"礼貌提醒，但是盯着他。",            w:{control:2} },
-      { t:"算了，我本来也不重要。",            w:{selfharm:2, msub:1} }
+      { t:"翻他手机，翻到底。",                w:{yandere:2, control:2} },
+      { t:"不吵，但从此刻起记上一笔。",          w:{schemer:2, paranoid:1} },
+      { t:"当场就炸。",                        w:{rage:2, bpd:1} },
+      { t:"说「你去吧」，然后一个人哭。",        w:{selfharm:2, msub:1} },
+      { t:"「玩得开心」，然后自己也出门。",      w:{control:1, schemer:1} }
     ]},
   { q:"对象发来一句「我们聊聊」：",
     o:[
-      { t:"立刻脑补完分手全过程。",            w:{bpd:2, paranoid:1} },
-      { t:"好啊，聊什么，先把逻辑理清。",      w:{control:2} },
-      { t:"「你是不是不爱我了？」",            w:{yandere:2, bpd:1} },
-      { t:"不回，等他先开口。",                w:{schemer:1, selfharm:1} }
-    ]},
-  { q:"你发了条朋友圈，两小时零赞：",
-    o:[
-      { t:"删掉。",                          w:{selfharm:2, bpd:1} },
-      { t:"他们是不是联合起来不理我。",        w:{paranoid:2} },
-      { t:"再发一条更炸的。",                  w:{npd:2} },
-      { t:"无所谓，我发给自己看的。",          w:{schemer:1} }
-    ]},
-  { q:"有人当着你的面夸你讨厌的人：",
-    o:[
-      { t:"笑着附和，心里记账。",              w:{schemer:2} },
-      { t:"当场反驳。",                      w:{rage:2, npd:1} },
-      { t:"回去反复琢磨他什么意思。",          w:{paranoid:2} },
-      { t:"「是，我确实不如他。」",            w:{selfharm:2, msub:1} }
-    ]},
-  { q:"你觉得最爽的一刻是：",
-    o:[
-      { t:"他眼里只有我一个人。",              w:{yandere:2, bpd:1} },
-      { t:"所有人都听我的。",                  w:{control:2, npd:1} },
-      { t:"有人骂我，但是为我好。",            w:{msub:2} },
-      { t:"看着对手一步步走进我布好的局。",    w:{schemer:2} }
+      { t:"立刻脑补完分手全过程。",              w:{bpd:2, paranoid:1} },
+      { t:"好啊，聊什么，先把逻辑理清。",        w:{control:2} },
+      { t:"「你是不是不爱我了？」",              w:{yandere:2, bpd:1} },
+      { t:"不回，等他先开口。",                  w:{schemer:1, selfharm:1} },
+      { t:"「行，几点？」",                    w:{msub:1, control:1} }
     ]},
   { q:"吵架时你的经典操作：",
     o:[
-      { t:"摔东西。",                        w:{rage:2} },
-      { t:"冷暴力，等他先低头。",              w:{control:2, schemer:1} },
-      { t:"哭着说「那你走吧」，然后抱住他。",  w:{bpd:2, yandere:1} },
-      { t:"先道歉，再躲起来自己难过。",        w:{selfharm:2, msub:1} }
+      { t:"摔东西。",                          w:{rage:2} },
+      { t:"冷暴力，等他先低头。",                w:{control:2, schemer:1} },
+      { t:"哭着说「那你走吧」，然后抱住他。",    w:{bpd:2, yandere:1} },
+      { t:"先道歉，再躲起来自己难过。",          w:{selfharm:2, msub:1} },
+      { t:"转身去忙自己的事。",                  w:{control:1, npd:1} }
     ]},
-  { q:"有人对你说「你想太多了」：",
+
+  /* ---------- 社交 ---------- */
+  { q:"一群人聊天，你的话被跳过去了：",
     o:[
-      { t:"更确信自己想得没错。",              w:{paranoid:2} },
-      { t:"「对，是我有病。」",                w:{selfharm:2, msub:1} },
-      { t:"立刻炸：「你才想太多。」",          w:{rage:2} },
-      { t:"微笑说好，回头把他名字划掉。",      w:{schemer:2} }
+      { t:"提高音量，再说一遍。",                w:{npd:2, rage:1} },
+      { t:"笑着低头玩手机，回家默默删好友。",    w:{schemer:2, selfharm:1} },
+      { t:"事后单独问一个人：我刚是不是说错了？", w:{bpd:2, paranoid:1} },
+      { t:"心里记下，下次不来了。",              w:{paranoid:2, schemer:1} },
+      { t:"换个话题，无所谓。",                  w:{msub:1, npd:1} }
     ]},
+  { q:"有人夸你「你好厉害」：",
+    o:[
+      { t:"还行吧，其实我还能更好。",            w:{npd:2} },
+      { t:"没有没有，运气好而已。",              w:{msub:2, selfharm:1} },
+      { t:"你也是，你比我厉害多了。",            w:{schemer:1, control:1} },
+      { t:"开心一整天，反复看那条消息。",        w:{bpd:1, selfharm:1, npd:1} },
+      { t:"「谢谢。」就这两个字。",              w:{control:1, npd:1} }
+    ]},
+  { q:"你发现有人在背后说你：",
+    o:[
+      { t:"直接找上门当面问。",                  w:{rage:2} },
+      { t:"表面一切如常，悄悄断联。",            w:{schemer:2} },
+      { t:"非要他当面说清楚，为什么。",          w:{yandere:1, bpd:1, control:1} },
+      { t:"「果然，所有人都这样。」",            w:{paranoid:2, selfharm:1} },
+      { t:"记下来，等他自己露馅。",              w:{schemer:1, paranoid:1} }
+    ]},
+  { q:"朋友圈发出去两小时，零赞：",
+    o:[
+      { t:"删掉。",                            w:{selfharm:2, bpd:1} },
+      { t:"他们是不是联合起来不理我。",          w:{paranoid:2} },
+      { t:"再发一条更炸的。",                    w:{npd:2} },
+      { t:"无所谓，我发给自己看的。",            w:{schemer:1} },
+      { t:"点开看看谁在线。",                    w:{yandere:1, paranoid:1} }
+    ]},
+  { q:"你觉得最爽的一刻是：",
+    o:[
+      { t:"他眼里只有我一个人。",                w:{yandere:2, bpd:1} },
+      { t:"所有人都听我的。",                    w:{control:2, npd:1} },
+      { t:"有人骂我，但是为我好。",              w:{msub:2} },
+      { t:"看着对手一步步走进我布好的局。",      w:{schemer:2} },
+      { t:"一个人把事做完，谁也不用。",          w:{npd:1, control:1} }
+    ]},
+
+  /* ---------- 职场 ---------- */
+  { q:"老板在群里 @ 你，指出一个错：",
+    o:[
+      { t:"立刻道歉，马上加班改好。",            w:{msub:2, selfharm:1} },
+      { t:"嘴上说收到，心里骂了八百遍。",        w:{schemer:2} },
+      { t:"逐条反驳，证据备齐。",                w:{rage:1, npd:1, control:1} },
+      { t:"反复想到凌晨三点。",                  w:{paranoid:2, bpd:1} },
+      { t:"改完，顺手把流程记下来。",            w:{control:2} }
+    ]},
+  { q:"同事把你做的方案说成他的：",
+    o:[
+      { t:"当场拆穿。",                        w:{rage:2} },
+      { t:"不吵，下次会上把底稿甩出来。",        w:{schemer:2, control:1} },
+      { t:"找领导单独说明。",                    w:{control:2, npd:1} },
+      { t:"算了，反正也没人在意我。",            w:{selfharm:2, msub:1} },
+      { t:"记在心里，以后不跟他合作。",          w:{schemer:1, paranoid:1} }
+    ]},
+  { q:"升职名单里没有你：",
+    o:[
+      { t:"直接去问领导为什么。",                w:{rage:1, control:1} },
+      { t:"表面没事，回家把自己骂一顿。",        w:{selfharm:2, msub:1} },
+      { t:"开始复盘每个人的关系网。",            w:{control:1, paranoid:1, schemer:1} },
+      { t:"觉得自己不配。",                      w:{msub:2, selfharm:1} },
+      { t:"更新简历，先看别处。",                w:{npd:1, control:1} }
+    ]},
+  { q:"会上你提的方案，没人接：",
+    o:[
+      { t:"再说一遍，讲得更狠。",                w:{npd:2, rage:1} },
+      { t:"笑着记下谁没接。",                    w:{schemer:2} },
+      { t:"觉得他们在否定我这个人。",            w:{bpd:2, paranoid:1} },
+      { t:"声音越来越小，然后闭嘴。",            w:{selfharm:2, msub:1} },
+      { t:"让他们先吵，最后再收。",              w:{control:1, schemer:1} }
+    ]},
+
+  /* ---------- 独处 ---------- */
   { q:"一个人待着的时候，你最常：",
     o:[
-      { t:"反复回放今天说过的每一句话。",      w:{paranoid:1, selfharm:1} },
-      { t:"幻想有人只爱我一个，该多好。",      w:{yandere:2, bpd:1} },
-      { t:"计划明天怎么让所有人满意。",        w:{control:1, msub:1} },
-      { t:"在脑子里造一个完美的自己。",        w:{npd:2} }
-    ]},
-  { q:"你被拒绝了：",
-    o:[
-      { t:"再问一次，问到答应为止。",          w:{yandere:1, control:1, rage:1} },
-      { t:"「行，我知道了。」然后消失。",      w:{schemer:2, paranoid:1} },
-      { t:"果然是我还不够好。",                w:{selfharm:2, msub:1} },
-      { t:"马上找下一个人证明自己。",          w:{npd:2, bpd:1} }
-    ]},
-  { q:"你手机里照片最多的是：",
-    o:[
-      { t:"对方的照片，几千张。",              w:{yandere:2} },
-      { t:"自己的自拍。",                    w:{npd:2} },
-      { t:"聊天记录截图。",                    w:{paranoid:2, control:1} },
-      { t:"几乎没有，我不留证据。",            w:{schemer:2} }
-    ]},
-  { q:"有人对你说「你太敏感了」：",
-    o:[
-      { t:"「我就是这样，你不喜欢就算了。」",  w:{bpd:2, rage:1} },
-      { t:"「对，我知道，我在改。」",          w:{msub:2, selfharm:1} },
-      { t:"记下这句话，以后慢慢还。",          w:{schemer:2} },
-      { t:"开始怀疑他到底在暗示什么。",        w:{paranoid:2} }
-    ]},
-  { q:"你最怕的是：",
-    o:[
-      { t:"被抛弃。",                        w:{bpd:2, yandere:1} },
-      { t:"失去控制。",                      w:{control:2} },
-      { t:"被看穿。",                        w:{schemer:2} },
-      { t:"被当成一个普通人。",                w:{npd:2} }
+      { t:"反复回放今天说过的每一句话。",        w:{paranoid:1, selfharm:1} },
+      { t:"幻想有人只爱我一个，该多好。",        w:{yandere:2, bpd:1} },
+      { t:"计划明天怎么让所有人满意。",          w:{control:1, msub:1} },
+      { t:"在脑子里造一个完美的自己。",          w:{npd:2} },
+      { t:"什么都不想，刷手机。",                w:{control:1, selfharm:1} }
     ]},
   { q:"深夜里你最容易做的事：",
     o:[
-      { t:"翻他的社交账号，从三年前翻起。",    w:{yandere:2, paranoid:1} },
-      { t:"删光所有动态，再重新发。",          w:{bpd:2, selfharm:1} },
-      { t:"写一份明天要完成的任务清单。",      w:{control:2} },
-      { t:"对着镜子练表情。",                  w:{npd:1, schemer:1} }
+      { t:"翻他的社交账号，从三年前翻起。",      w:{yandere:2, paranoid:1} },
+      { t:"删光所有动态，再重新发。",            w:{bpd:2, selfharm:1} },
+      { t:"写一份明天要完成的任务清单。",        w:{control:2} },
+      { t:"对着镜子练表情。",                    w:{npd:1, schemer:1} },
+      { t:"什么都不做，等天亮。",                w:{selfharm:1, msub:1} }
+    ]},
+  { q:"你手机里照片最多的是：",
+    o:[
+      { t:"对方的照片，几千张。",                w:{yandere:2} },
+      { t:"自己的自拍。",                      w:{npd:2} },
+      { t:"聊天记录截图。",                      w:{paranoid:2, control:1} },
+      { t:"几乎没有，我不留证据。",              w:{schemer:2} },
+      { t:"风景和猫。",                        w:{msub:1} }
+    ]},
+
+  /* ---------- 利益冲突 ---------- */
+  { q:"排队被人插队：",
+    o:[
+      { t:"立刻出声。",                        w:{rage:2} },
+      { t:"忍了，回家越想越气。",                w:{selfharm:1, paranoid:1} },
+      { t:"礼貌提醒，但是盯着他。",              w:{control:2} },
+      { t:"算了，我本来也不重要。",              w:{selfharm:2, msub:1} },
+      { t:"直接走到他前面。",                    w:{rage:1, npd:1, control:1} }
+    ]},
+  { q:"朋友借了钱，一直不提还：",
+    o:[
+      { t:"直接开口要。",                      w:{rage:1, control:1} },
+      { t:"每次见面都暗示，直到他自己想起来。",  w:{schemer:2, control:1} },
+      { t:"憋着，然后在他面前算账。",            w:{schemer:1, selfharm:1} },
+      { t:"算了，反正我也不缺。",                w:{msub:1, selfharm:1} },
+      { t:"把这事写进心里的账本。",              w:{schemer:2, paranoid:1} }
+    ]},
+  { q:"合租的人总用你的东西：",
+    o:[
+      { t:"当面说清楚。",                      w:{control:2, rage:1} },
+      { t:"收起来，不给他机会。",                w:{control:2, schemer:1} },
+      { t:"不说，但脸色越来越难看。",            w:{selfharm:1, rage:1} },
+      { t:"算了，用就用吧。",                    w:{msub:2, selfharm:1} },
+      { t:"也开始用他的。",                      w:{schemer:1, npd:1} }
     ]},
   { q:"最后一题，你现在最想：",
     o:[
-      { t:"立刻去试探他。",                    w:{yandere:2, control:1} },
-      { t:"把这篇测试转给某个人。",            w:{schemer:1, npd:1} },
-      { t:"找个地方大哭一场。",                w:{bpd:1, selfharm:2} },
-      { t:"什么都不做，等他们自己乱。",        w:{schemer:2, paranoid:1} }
+      { t:"立刻去试探他。",                      w:{yandere:2, control:1} },
+      { t:"把这篇测试转给某个人。",              w:{schemer:1, npd:1} },
+      { t:"找个地方大哭一场。",                  w:{bpd:1, selfharm:2} },
+      { t:"什么都不做，等他们自己乱。",          w:{schemer:2, paranoid:1} },
+      { t:"把今天的事都安排明白。",              w:{control:2} }
     ]}
 ];
 
@@ -326,6 +363,8 @@ QUESTIONS.forEach(function(q){
 /* ================= 状态 ================= */
 var idx = 0;
 var answers = [];
+var skips = 0;
+var MAX_SKIP = 3;
 var result = null;
 
 var $ = function(id){ return document.getElementById(id); };
@@ -343,6 +382,13 @@ function renderQ(){
   $("qleft").textContent = "还剩 " + (QUESTIONS.length-idx) + " 题";
   $("qbar").style.width = (idx / QUESTIONS.length * 100) + "%";
   $("qtext").textContent = q.q;
+  var sk = $("skipBtn");
+  if (sk) {
+    sk.disabled = skips >= MAX_SKIP;
+    sk.textContent = skips >= MAX_SKIP
+      ? "以上都不像（本轮已用完）"
+      : "以上都不像 ›（还剩 " + (MAX_SKIP - skips) + " 次）";
+  }
   var box = $("opts");
   box.innerHTML = "";
   q.o.forEach(function(o, i){
@@ -353,6 +399,14 @@ function renderQ(){
     b.onclick = function(){ pick(i); };
     box.appendChild(b);
   });
+}
+
+function skip(){
+  if (skips >= MAX_SKIP) return;
+  skips++;
+  answers[idx] = -1;
+  if (idx < QUESTIONS.length - 1){ idx++; renderQ(); }
+  else { finish(); }
 }
 
 function pick(i){
@@ -371,17 +425,21 @@ function score(){
   var raw = {};
   DIMS.forEach(function(d){ raw[d.id] = 0; });
   answers.forEach(function(ans, qi){
+    if (ans < 0 || !QUESTIONS[qi].o[ans]) return;   // 跳过的不计分
     var w = QUESTIONS[qi].o[ans].w;
     for (var k in w){ if (raw[k] != null) raw[k] += w[k]; }
   });
-  // 归一化：相对该维度理论满分，再抬一点基数，避免全是 0
   var pct = {};
+  var prop = {};
   DIMS.forEach(function(d){
-    var p = raw[d.id] / (MAX[d.id] || 1);
-    pct[d.id] = Math.round(Math.min(100, Math.max(6, p * 115)));
+    // prop 是未取整的比例：每个维度相对自己的满分，跨维度才可比
+    prop[d.id] = raw[d.id] / (MAX[d.id] || 1);
+    pct[d.id] = Math.round(Math.min(100, Math.max(6, prop[d.id] * 135)));
   });
-  var rank = DIMS.map(function(d){ return { id:d.id, name:d.name, v:pct[d.id] }; })
-                 .sort(function(a,b){ return b.v - a.v; });
+  // 按未取整比例排（不是按显示值），避免取整造成主型跳动
+  var rank = DIMS.map(function(d, i){
+    return { id:d.id, name:d.name, v:pct[d.id], p:prop[d.id], raw:raw[d.id], i:i };
+  }).sort(function(a, b){ return (b.p - a.p) || (a.i - b.i); });
   return { pct:pct, rank:rank };
 }
 
@@ -477,7 +535,7 @@ function drawCard(res){
   c.fillStyle = "#5a5a5a";
   c.font = "bold 28px " + F;
   c.textAlign = "center";
-  c.fillText("另外三项比较突出", W/2, 884);
+  c.fillText("同时翘起来的还有", W/2, 884);
 
   var marks = ["②","③","④"];
   for (var i = 0; i < 3; i++){
@@ -507,7 +565,8 @@ function drawCard(res){
   c.fillText("综合来看", W/2, 1278);
   c.fillStyle = "#555555";
   c.font = "24px " + F;
-  var combo = "你的底色是" + main.name + "，外面裹着一层" + t2 + "，最底下压着" + t3 + "。"
+  var closeGap = (res.rank[0].v - res.rank[1].v) <= 4;
+  var combo = (closeGap ? "你前两根线几乎一样高。" : "") + "你的底色是" + main.name + "，外面裹着一层" + t2 + "，最底下压着" + t3 + "。"
             + (MAIN_TIP[main.id] || "");
   wrapText(c, combo, W/2, 1364, 580, 38, 4);
 
@@ -611,13 +670,15 @@ function drawRadar(c, cx, cy, R, res){
 
 /* ================= 按钮 ================= */
 $("startBtn").onclick = function(){
-  idx = 0; answers = [];
+  idx = 0; answers = []; skips = 0;
   show("quiz"); renderQ();
 };
 $("againBtn").onclick = function(){
-  idx = 0; answers = [];
+  idx = 0; answers = []; skips = 0;
   show("intro");
 };
+$("skipBtn").onclick = skip;
+
 $("shareBtn").onclick = function(){
   var url = "https://zhuzhuannie.github.io/personality-test/";
   var nm = result ? result.rank[0].name : "";
