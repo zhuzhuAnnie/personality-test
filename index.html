@@ -104,15 +104,15 @@ var DIMS = [
 ];
 
 var QUOTES = {
-  yandere: "你是我的，只能是我的。别人看一眼，都不行。",
-  msub:    "再骂两句吧，我还能再撑一会儿。",
-  selfharm:"我没事的，你先忙你的。",
-  control: "我不是不信你，我是不信这个世界。",
-  rage:    "我数到三。一。二。",
+  yandere: "你是我的这件事，我没打算跟谁商量。",
+  msub:    "都行，你定。我习惯了。",
+  selfharm:"你还没碎，我先替你碎了。",
+  control: "我没逼你，我只是把别的选项都撤了。",
+  rage:    "我数到三。别让我数完。",
   npd:     "他们不懂我，是因为他们够不着。",
   bpd:     "你别走，我马上就好。我真的马上就好。",
-  schemer: "我祝你顺利。真心的。",
-  paranoid:"不是我多心。是他们真的在说我。"
+  schemer: "我当时笑着说没事。那笔账我记到现在。",
+  paranoid:"不是多心。是他们真的在说我。"
 };
 
 /* 每个维度一段解析：为什么会这样 + 怎么和解（60-80 字） */
@@ -128,6 +128,19 @@ var ANALYSIS = {
   paranoid:"你不是多心，你是太会观察。只是观察完，你总往最难受的方向解释。下次先问一句，再下结论——大概率问完就散了。"
 };
 
+/* 副标签：具体行为，不是第二个「型」 */
+var TAGS = {
+  yandere: ["占有欲", "盯梢感"],
+  msub:    ["先低头", "不会拒绝"],
+  selfharm:["替人崩", "排最后"],
+  control: ["提前布局", "不留把柄"],
+  rage:    ["掀桌", "先炸后想"],
+  npd:     ["要人夸", "不认输"],
+  bpd:     ["断崖式", "全押"],
+  schemer: ["笑着记", "一笔不落"],
+  paranoid:["三套推演", "脑补续集"]
+};
+
 /* 单项一句话：这个维度在你身上具体长什么样 */
 var TRAIT_LINE = {
   yandere: "越喜欢越想攥在手里，查手机是你的安全感",
@@ -141,17 +154,17 @@ var TRAIT_LINE = {
   paranoid:"不是多心，是太会观察，然后往坏处想"
 };
 
-/* 综合收尾：三项叠在一起会怎样 */
+/* 综合收尾：三项叠在一起会怎样（不要和上面的解析重复） */
 var MAIN_TIP = {
-  yandere: "你要的从来不是爱，是独占。能一个人待着也不心慌，关系才松得下来。",
-  msub:    "你太擅长让路，让到别人以为你没有方向。先说一次「我不舒服」，天不会塌。",
-  selfharm:"你太会照顾别人，把自己排在最后。先把自己排进名单，别人才会跟着排。",
-  control: "你把一切安排好才有安全感。试一次什么都不准备，看看世界会不会乱。",
-  rage:    "你平时忍得太多，炸的时候吓到所有人。早一点说「我不行」，就不用等爆炸。",
-  npd:     "你需要被看见，这没什么错。找个能当面说你不好、你还不跑的人，比一百个赞管用。",
-  bpd:     "你的情绪是急坡，不是毛病。别把全部身家押在一件事上，多留几条腿站着。",
-  schemer: "你什么都记得，什么都不说。当面对质没那么可怕，说开了账就清了。",
-  paranoid:"你观察得太细，然后往最坏的方向解释。先问一句再下结论，多半是场误会。"
+  yandere: "把这段关系攥住，比什么都重要。松开一点不是失去，是让关系有地方喘气。",
+  msub:    "你一直在让，让到最后连位置都没了。下一次，试着把「我」放在句首。",
+  selfharm:"你替所有人兜底，最后没人替你。先跟一个人说你不舒服，一个就够。",
+  control: "你把变量都清掉了，剩下的只有累。留一件不确定的事，天不会塌。",
+  rage:    "你的爆发是欠账的利息。平时把不舒服说出来，就不用等到一次性付清。",
+  npd:     "你要的是被认真对待，不是被围观。找一个人就够，不用一群人。",
+  bpd:     "情绪没有错，全押才有错。手上多留一张牌，急坡就没那么陡。",
+  schemer: "你记性太好，嘴太紧。有些话说出来，账才真的清得掉。",
+  paranoid:"你的推测通常对了一半。错的那一半在方向上——先问，再想。"
 };
 
 /* ================= 题库 ================= */
@@ -417,7 +430,7 @@ function drawCard(res){
   c.fillStyle = "#b9808f";
   c.font = "30px " + F;
   c.textAlign = "center";
-  c.fillText("你隐藏起来的危险人格居然是", W/2, 96);
+  c.fillText("你压着不让人看的那层，被算出来了", W/2, 96);
 
   // 主卡
   var g1 = c.createLinearGradient(80,130,670,790);
@@ -430,10 +443,12 @@ function drawCard(res){
   c.font = "bold 80px " + F;
   c.fillText(main.name, W/2, 262);
 
-  var tags = [t2, t3];
-  c.font = "28px " + F;
-  var tw = tags.map(function(t){ return c.measureText(t).width + 56; });
-  var gap = 18, total = tw[0] + tw[1] + gap, sx = (W - total)/2;
+  var tagOf = function(d){ return (TAGS[d.id] && TAGS[d.id][0]) || d.name; };
+  var tags = [tagOf(second), tagOf(third), tagOf(res.rank[3])];
+  c.font = "26px " + F;
+  var tw = tags.map(function(t){ return c.measureText(t).width + 50; });
+  var gap = 14, total = tw.reduce(function(a,b){ return a+b; }, 0) + gap * (tags.length - 1);
+  var sx = (W - total)/2;
   tags.forEach(function(t, i){
     roundRect(c, sx, 300, tw[i], 58, 29);
     c.fillStyle = "rgba(255,255,255,0.24)"; c.fill();
@@ -442,9 +457,9 @@ function drawCard(res){
     sx += tw[i] + gap;
   });
 
-  c.font = "27px " + F;
+  c.font = "25px " + F;
   c.fillStyle = "rgba(255,255,255,0.92)";
-  c.fillText(main.name + "（主） + " + t2 + " + " + t3, W/2, 414);
+  c.fillText(main.name + "（主）+ " + tags.join(" + "), W/2, 414);
 
   roundRect(c, 84, 448, W-168, 96, 16);
   c.fillStyle = "rgba(255,255,255,0.20)"; c.fill();
@@ -549,13 +564,13 @@ function drawRadar(c, cx, cy, R, res){
       i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1]);
     }
     c.closePath();
-    c.strokeStyle = "#f0e2e7"; c.lineWidth = 1; c.stroke();
+    c.strokeStyle = "#e8d6de"; c.lineWidth = 1.2; c.stroke();
   });
   // 辐条
   for (var i=0;i<n;i++){
     var p = pt(i,1);
     c.beginPath(); c.moveTo(cx,cy); c.lineTo(p[0],p[1]);
-    c.strokeStyle = "#f4e7ec"; c.lineWidth = 1; c.stroke();
+    c.strokeStyle = "#eedde4"; c.lineWidth = 1; c.stroke();
   }
   // 刻度
   c.fillStyle = "#c9b4bc";
@@ -581,8 +596,8 @@ function drawRadar(c, cx, cy, R, res){
     c.lineWidth = 2; c.strokeStyle = "#fff"; c.stroke();
   });
   // 轴标签
-  c.font = "18px -apple-system,'PingFang SC',sans-serif";
-  c.fillStyle = "#6b6b6b";
+  c.font = "19px -apple-system,'PingFang SC',sans-serif";
+  c.fillStyle = "#555555";
   DIMS.forEach(function(d,i){
     var a = start + i * 2*Math.PI/n;
     var lx = cx + Math.cos(a)*(R+42);
