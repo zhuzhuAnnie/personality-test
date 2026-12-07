@@ -123,17 +123,163 @@ var QUOTES = {
   paranoid:"不是多心。是他们真的在说我。"
 };
 
-/* 每个维度一段解析：为什么会这样 + 怎么和解（60-80 字） */
+/* 每个维度一段解析：表面 / 里子 / 代价，分三段，160-190 字 */
 var ANALYSIS = {
-  yandere: "你怕的不是失去，是失去的过程没被看见。所以你把手攥得很紧，紧到对方想喘气。抓得太死，是因为没人教过你松开也不会掉。代价是所有人都累，而你还是不敢松。",
-  msub:    "你习惯先低头，因为低头比解释省事。你不是没脾气，是把脾气全用在自己身上了。你以为退一步海阔天空，其实是把位置退没了。代价是有一天你想往前站，发现那儿已经没你的地方。",
-  selfharm:"你总先接住别人的情绪，再接住自己的，然后发现没地方放。你觉得自己不重要，所以总在等别人先开口。你把这叫体贴，别人把它叫理所当然。代价是所有人都来找你，但没人问过你累不累。",
-  control: "你要的不是服从，是确定。不确定比失控还难受，所以你宁愿先动手把一切都摆好。你觉得这是负责，别人感受到的是被安排。代价是你把变量全清掉了，剩下的只有累。",
-  rage:    "你不是易怒，是长期憋着。炸的那一下，是替那个一直忍着的人出气。平时越体面，炸起来越吓人。代价是别人只记得你炸的那一次，不记得你忍过的一百次。",
-  npd:     "被夸的时候你最安心，被忽视的时候最慌。你不需要很多人喜欢你，只需要一个人真的看见你。你把标准抬得很高，是为了让别人够不着，也让自己不用下来。代价是站得太高，没人能抱到你。",
-  bpd:     "你的情绪是急坡，不是毛病。上一秒天堂下一秒地狱，是因为你把全部身家押在一件事上。你怕的不是吵架，是吵完他就不在了。代价是你用尽全力留住的人，最后都被你的用力推开了。",
-  schemer: "你记得每一次不公平，只是不说。把账记在心里，是因为当面对质太脆弱。你看起来最好说话，其实每一笔都算得清清楚楚。代价是账越记越多，能一起算账的人越来越少。",
-  paranoid:"你不是多心，你是太会观察。只是观察完，你总往最难受的方向解释。一个眼神你能读出三层意思，其中两层是你自己加的。代价是你活在自己写好的剧本里，别人还不知情。"
+  yandere:
+    "你怕的不是失去，是失去的时候你不在场。所以你要知道他在哪、跟谁、几点回——不是不信他，是不信「不在自己眼皮底下」的任何事。你把「知道」当成安全感，可知道得越多，能多想的地方就越多。\n" +
+    "你很会爱人，也很会把人爱到想跑。热情是真的，窒息也是真的。你从来不觉得自己在控制——你只是「在场」。\n" +
+    "代价是：你把每一次不确定都当成危险，于是永远在值班。谈个恋爱，像上一份二十四小时不许下班的班。",
+
+  msub:
+    "你习惯先低头，因为低头比解释省事。你不是没脾气，是把脾气全用在自己身上了——别人踩你一脚，你先检讨自己站的位置不对。\n" +
+    "你很会读空气，读到最后，自己那口气读没了。你以为退一步海阔天空，其实是把位置退没了，退到别人都不记得你原来站在哪。\n" +
+    "代价是：有一天你想往前站，发现那儿已经站了别人。而你还得笑着说「没事，我站后面也行」。",
+
+  selfharm:
+    "你总先接住别人的情绪，再接住自己的，然后发现没地方放。你不是天生体贴，是学会了用「照顾别人」换一个不会被丢下的位置。\n" +
+    "你把这叫懂事，别人把它叫理所当然。你越是不麻烦别人，别人越觉得你不会有事——最后你成了那个永远在线、永远没事、永远不用被问的人。\n" +
+    "代价是：你把所有人的情绪都接住了，只有你自己那一份，一直悬在半空，没人接。",
+
+  control:
+    "你要的不是服从，是确定。不确定比失控还难受，所以你宁愿先动手，把一切摆好——不是不信任别人，是不信任「没被安排过的事」。\n" +
+    "你把计划织成一张网，网住所有可能出岔子的地方，也网住了身边所有人的手脚。你觉得这叫负责，别人感受到的是「我做什么都得先过你一遍」。\n" +
+    "代价是：你把变量一个一个清掉，最后剩下的只有累。而且没人知道你累，因为一切看起来都很顺。",
+
+  rage:
+    "你不是易怒，是长期憋着。你把每一次不舒服都咽下去，咽到最后喉咙里全是没说的话——然后一句「你怎么又这样」，全部倒出来。\n" +
+    "炸的那一下，是替那个一直忍着的人出气。平时越体面，炸起来越吓人，因为别人不知道你攒了多久。\n" +
+    "代价是：别人只记得你炸的那一次，不记得你忍过的一百次。你也不解释，因为一解释，就像在为自己开脱。",
+
+  npd:
+    "被夸的时候你最安心，被忽视的时候最慌。你不需要很多人喜欢你，你只需要一个人真的看见你——看见你藏起来的努力、咽下去的委屈、比别人多走的那几步。\n" +
+    "你把标准抬得很高，是为了让别人够不着，也让自己不用下来。你怕的不是失败，是「原来我也就那样」。\n" +
+    "代价是：你站得太高、太亮、太正确，最后没人敢抱你。你赢了每一场，然后一个人回家。",
+
+  bpd:
+    "你的情绪是急坡，不是毛病。上一秒天堂下一秒地狱，是因为你把全部身家押在一件事上——他的一句话、一个表情、一次已读不回。\n" +
+    "你不是作，你是真的在那一秒觉得天塌了。等情绪过去，你比谁都清楚自己刚才过分，但你不知道该怎么收场，只能更用力地抓。\n" +
+    "代价是：你用尽全力留住的人，最后都被这份用力推开了。然后你更确信——看吧，果然都会走。",
+
+  schemer:
+    "你记得每一次不公平，只是不说。把账记在心里，是因为当面对质太脆弱——万一对完账，人家根本不在乎，那你就更难看。\n" +
+    "你看起来最好说话，其实每一笔都算得清清楚楚。你不急着报复，你只是把这个人往后挪一格，挪到你不用再为他费心的位置。\n" +
+    "代价是：账越记越多，能一起算账的人越来越少。到最后你发现，你不是赢了，是把人都筛没了。",
+
+  paranoid:
+    "你不是多心，你是太会观察。别人的一个眼神、一次停顿、一个「哦」，你都能接出三层意思——问题是，其中两层是你自己加的。\n" +
+    "你宁可先想好最坏的版本，也不愿意被打个措手不及。所以你一直在脑子里预演，预演到比真实还真。\n" +
+    "代价是：你活在自己写好的剧本里，别人还不知情。你把所有人在心里审了一遍，然后怪他们不解释。"
+};
+
+/* 三个瞬间：越具体越像被偷看 */
+var MOMENTS = {
+  yandere: [
+    "他回消息慢了三分钟，你已经把他今天的时间线排完了。",
+    "打了三百字想说委屈，删到只剩一个「嗯」。",
+    "他说想一个人待着，你说好，然后把他的动态从头翻到尾。"
+  ],
+  msub: [
+    "明明不想去，对方一问「你来吗」，你已经把「好啊」发出去了。",
+    "菜单看了三遍，最后说「你点吧，我都行」。",
+    "到家才想起来：今天一整天，没人问过你想干嘛。"
+  ],
+  selfharm: [
+    "别人说「我有点烦」，你陪到半夜；自己烦的时候，你说忍忍就过去了。",
+    "你说「我没事」的时候，其实是在等有人再问一遍。",
+    "你记得所有人的生日，没人记得你的。"
+  ],
+  control: [
+    "出门前路线、时间、备选方案都想好了，对方一句「随便走走」让你心里一紧。",
+    "别人说「我十分钟后到」，你已经开始算他路上会不会堵。",
+    "一切按计划走完了，你没觉得开心，只觉得「总算没出事」。"
+  ],
+  rage: [
+    "忍了一整天，回家因为一双没摆好的拖鞋，把一周的气全发了。",
+    "吵完其实记得自己说过什么，只是不想承认。",
+    "发火的时候脑子是清楚的——你只是不想停。"
+  ],
+  npd: [
+    "发出去的东西，会反复点开看有没有人理。",
+    "别人夸你，你说「没有没有」，但把那句话存起来了。",
+    "你受不了的不是被批评，是被当成「一个普通的人」。"
+  ],
+  bpd: [
+    "他晚回半小时，你已经在心里分手三次，又和好三次。",
+    "上一秒觉得这段关系特别好，下一秒因为他一个「哦」全塌了。",
+    "删过好友又加回来，还假装是手滑。"
+  ],
+  schemer: [
+    "有人得罪你，你当场笑着说没事，回家把他从「能深交」划到「点头之交」。",
+    "你记得三年前，谁在你最难的时候没出现。",
+    "你从不主动翻脸，你只是慢慢不回消息。"
+  ],
+  paranoid: [
+    "群里有人说「有些人啊」，你确定在说你。",
+    "他叹了口气，你开始回想今天说错了哪句。",
+    "最坏的结果你已经想完了，包括怎么体面地收场。"
+  ]
+};
+
+/* 嘴上 / 心里 */
+var CONTRAST = {
+  yandere: [
+    ["你去吧，我没事。", "你去哪、跟谁、几点回。"],
+    ["我不查你手机。", "我看一眼就不看了，真的。"],
+    ["分就分。", "你哄我一句我就当没说过。"]
+  ],
+  msub: [
+    ["我都行。", "我想吃火锅，但说出来好像很麻烦。"],
+    ["没关系。", "有关系，只是我不想为这个吵架。"],
+    ["你先忙。", "你能不能先看我一眼。"]
+  ],
+  selfharm: [
+    ["我没事。", "再问一句，我就全说了。"],
+    ["你先说你的。", "轮到我的时候，人都走了。"],
+    ["不用管我。", "管我一下会死吗。"]
+  ],
+  control: [
+    ["你决定就好。", "你最好决定得跟我一样。"],
+    ["我不干涉你。", "我只是把选项都排好了。"],
+    ["都行。", "都行，但只有那一个行。"]
+  ],
+  rage: [
+    ["我没生气。", "我在心里数到几了。"],
+    ["随便你。", "你再说一句试试。"],
+    ["过去了。", "过不去，但我懒得再提。"]
+  ],
+  npd: [
+    ["我不在乎别人怎么想。", "他刚才那句话到底什么意思。"],
+    ["随便夸夸就行。", "再多说两句。"],
+    ["我无所谓。", "怎么可能无所谓。"]
+  ],
+  bpd: [
+    ["你走吧。", "你别真的走。"],
+    ["我不在意。", "你回我一句，我就活过来了。"],
+    ["我们冷静一下。", "你现在就来哄我。"]
+  ],
+  schemer: [
+    ["没事，真的。", "这笔我记下了。"],
+    ["挺好的。", "好到什么程度，我后面会说。"],
+    ["都过去了。", "过去了，账还在。"]
+  ],
+  paranoid: [
+    ["没事，我没多想。", "我想到第四层了。"],
+    ["你说吧，我听着。", "你这句话的语气不对。"],
+    ["可能是我想多了。", "不，我没想多。"]
+  ]
+};
+
+/* 开关 */
+var SWITCH = {
+  yandere: { t:"他对别人，比对你有耐心。", c:"「我在，等下就回你」顶十句解释。" },
+  msub:    { t:"对方皱了一下眉。", c:"有人替你把「不行」这两个字说出口。" },
+  selfharm:{ t:"有人对你说「你怎么这么懂事」。", c:"有人先问一句「那你呢」。" },
+  control: { t:"有人临时改计划，还不提前说。", c:"提前给你一个「大概」，你就能松一半。" },
+  rage:    { t:"你讲道理讲到一半，被人打断。", c:"给你十分钟，别追进来，也别讲道理。" },
+  npd:     { t:"有人当着你的面，夸了另一个人。", c:"认真看着你说一句「你今天真的很行」，别加「但是」。" },
+  bpd:     { t:"他回复突然变短、变慢。", c:"「我在，晚点回你」——把不确定变成确定。" },
+  schemer: { t:"有人当面让你下不来台。", c:"私下道个歉，别当众补刀。" },
+  paranoid:{ t:"有人说话说一半，或者突然压低声音。", c:"主动把话说完，别让我猜。" }
 };
 
 /* 副标签：具体行为，不是第二个「型」 */
@@ -147,6 +293,32 @@ var TAGS = {
   bpd:     ["断崖式", "全押"],
   schemer: ["笑着记", "一笔不落"],
   paranoid:["三套推演", "脑补续集"]
+};
+
+/* 单项一句话：这个维度在你身上具体长什么样 */
+var TRAIT_LINE = {
+  yandere: "越喜欢越想攥在手里，查手机是你的安全感",
+  msub:    "先低头，因为道歉比解释省事",
+  selfharm:"别人的情绪你接得很快，自己的往后放",
+  control: "不确定比失控更难受，所以你先动手",
+  rage:    "平时很能忍，炸起来不计后果",
+  npd:     "被忽视的时候最慌，被夸的时候最稳",
+  bpd:     "上一秒天堂下一秒地狱，全押一件事",
+  schemer: "账都记着，只是嘴上不说",
+  paranoid:"不是多心，是太会观察，然后往坏处想"
+};
+
+/* 再补一刀：这个维度怎么冒出来的 */
+var TRAIT_MORE = {
+  yandere: "嘴上说信任，手比脑子快，先点开了他的主页。",
+  msub:    "人家一句「麻烦你了」，你能把整件事接过来，还觉得被需要。",
+  selfharm:"所有人的事你都记得，轮到自己，你说「不用麻烦」。",
+  control: "你不是不信他，你是不信「没安排过的事」。",
+  rage:    "忍的时候一声不吭，炸的时候一句不让。",
+  npd:     "你怕的不是被骂，是被当成一个普通人。",
+  bpd:     "他一个「哦」，能在你脑子里演完一整部剧。",
+  schemer: "你不吵不闹，只是把这个人往后挪了一格。",
+  paranoid:"先把最坏的结果想好，真发生了就不算被打败。"
 };
 
 /* 单项：怎么跟这个维度相处（一句话） */
@@ -164,28 +336,15 @@ var TRAIT_TIP = {
 
 /* 相处说明：雷区 / 怎么哄 / 别做 */
 var CARE = {
-  yandere:  ["模棱两可的态度，和突然变慢的回复", "主动报备，让他知道你在哪", "别拿别人来刺激他"],
-  msub:     ["当着别人的面否定他", "具体地夸，别泛泛说「你很好」", "别客气地问「你想要什么」，他会说都行"],
-  selfharm: ["他说「我没事」的那一刻", "先照顾他，再讲道理", "别把他排最后，还怪他不说"],
-  control:  ["临时改计划、不打招呼", "提前说，给他留出准备的时间", "别随口说「随便」"],
-  rage:     ["逼他现在就把话说清楚", "让他先离开十分钟，回来说", "别在他气头上讲逻辑"],
-  npd:      ["当众纠正他", "认真接住他的话，别敷衍", "别用「你想多了」打发他"],
-  bpd:      ["突然消失、长时间不回消息", "明确告诉他「我在，晚点回」", "别用沉默惩罚他"],
-  schemer:  ["当面拆穿他", "私下说，给他留台阶", "别以为他没发现"],
-  paranoid: ["让他自己猜", "主动解释，细节也别省", "别说「你别多想」"]
-};
-
-/* 单项一句话：这个维度在你身上具体长什么样 */
-var TRAIT_LINE = {
-  yandere: "越喜欢越想攥在手里，查手机是你的安全感",
-  msub:    "先低头，因为道歉比解释省事",
-  selfharm:"别人的情绪你接得很快，自己的往后放",
-  control: "不确定比失控更难受，所以你先动手",
-  rage:    "平时很能忍，炸起来不计后果",
-  npd:     "被忽视的时候最慌，被夸的时候最稳",
-  bpd:     "上一秒天堂下一秒地狱，全押一件事",
-  schemer: "账都记着，只是嘴上不说",
-  paranoid:"不是多心，是太会观察，然后往坏处想"
+  yandere:  ["模棱两可的态度，和突然变慢的回复——这两样比吵架更让他害怕", "主动报备，让他知道你在哪、几点回", "别拿别人来刺激他，他会当真"],
+  msub:     ["当着别人的面否定他，他会笑着认下，然后记很久", "具体地夸，说清是哪件事做得好", "别客气地问「你想要什么」，他一定会说都行"],
+  selfharm: ["他说「我没事」的那一刻，其实是在等人追问", "先照顾他，再讲道理，顺序反了等于白说", "别把他排最后，还怪他不说"],
+  control:  ["临时改计划、不打招呼——这是直接抽他的地基", "提前说，给他留出准备和调整的时间", "别随口说「随便」，那等于把决定权丢给他一个人"],
+  rage:     ["逼他现在就把话说清楚", "让他先离开十分钟，回来再谈", "别在他气头上讲逻辑，他听不见"],
+  npd:      ["当众纠正他，等于当众拆他的台", "认真接住他的话，敷衍比反对更伤人", "别用「你想多了」打发他，这四个字他记一辈子"],
+  bpd:      ["突然消失，或者长时间不回消息", "明确告诉他「我在，晚点回」，最好给个时间点", "别用沉默惩罚他，他会把沉默当答案"],
+  schemer:  ["当面拆穿他，还是当着别人的面", "私下说，给他留台阶，他会记你这份人情", "别以为他没发现——他不是不知道，是在等"],
+  paranoid: ["让他自己猜，或者说话只给一半信息", "主动解释，细节也别省，省掉的他会自己补", "别说「你别多想」，这等于告诉他确实有事"]
 };
 
 /* 综合收尾：只写建议，不复述上面的解析 */
@@ -199,6 +358,33 @@ var MAIN_TIP = {
   bpd:     "手上多留一张牌，急坡就没那么陡。",
   schemer: "有些话说出来，账才真的清得掉。",
   paranoid:"先问，再想。多半是场误会。"
+};
+
+/* 三种人格怎么叠在一起 */
+var COMBO_MID = {
+  yandere: "你把「在乎」做成了监控，把「怕失去」做成了先发制人。",
+  msub:    "你用退让换和平，用懂事换位置，最后两样都没留住。",
+  selfharm:"你把照顾别人练成了本能，把自己的需求练成了说不出口。",
+  control: "你把确定感做成了计划，又把计划做成了别人必须遵守的规矩。",
+  rage:    "你把委屈存起来，利息是脾气，最后一次性取走。",
+  npd:     "你把被看见当成氧气，把「普通」当成失败。",
+  bpd:     "你把全部筹码押在一个人身上，然后怪他承受不起。",
+  schemer: "你把账记在心里，把笑挂在脸上，两本账越差越远。",
+  paranoid:"你把观察练成了本能，把解释换成了脑补。"
+};
+
+
+/* 收尾一刀：不是……只是…… */
+var END_LINE = {
+  yandere: "你不是爱得太用力，你是没被稳稳地爱过。",
+  msub:    "你不是没有意见，你是从来没人问。",
+  selfharm:"你不是不累，你是习惯了没人接。",
+  control: "你不是要赢，你只是怕再来一次措手不及。",
+  rage:    "你不是脾气差，你只是憋太久了。",
+  npd:     "你不是自大，你只是太怕没人看见。",
+  bpd:     "你不是情绪化，你只是太怕被丢下。",
+  schemer: "你不是心机重，你只是没人替你出过头。",
+  paranoid:"你不是想太多，你只是没人给过你确定的答案。"
 };
 
 /* ================= 题库 ================= */
@@ -586,170 +772,358 @@ function roundRect(c,x,y,w,h,r){
 var PALETTE = ["#e05c7e","#e8883f","#4ea1e0","#8b6fd4","#3fae8f","#d4517a","#c9a227","#6a7ee0","#d9724a"];
 
 function drawCard(res){
-  var W = 750, H = 2826;
+  var W = 750;
+  var F = "-apple-system,'PingFang SC',sans-serif";
   var cv = $("resultCard");
+  var c = cv.getContext("2d");
+
+  var main = res.rank[0], second = res.rank[1], third = res.rank[2], fourth = res.rank[3];
+  var mid = main.id;
+
+  var CARDX = 44, CARDW = W - 88;
+  var TX = 88, TW = CARDW - 88;
+  var CX = W / 2;
+  var GAP = 20;
+
+  /* ---------- 排版工具 ---------- */
+  function parLines(t, font, maxW){
+    c.font = font;
+    var out = [];
+    String(t).split("\n").forEach(function(p, i){
+      if (i) out.push("");
+      wrapFull(c, p, maxW).forEach(function(l){ out.push(l); });
+    });
+    return out;
+  }
+  function parH(t, font, maxW, lh){
+    var h = 0;
+    parLines(t, font, maxW).forEach(function(l){ h += (l === "" ? 10 : lh); });
+    return h;
+  }
+  function parDraw(t, font, maxW, lh, color, x, top, align){
+    c.font = font; c.fillStyle = color; c.textAlign = align || "left";
+    var yy = top + lh * 0.8;
+    parLines(t, font, maxW).forEach(function(l){
+      if (l === ""){ yy += 10; return; }
+      c.fillText(l, x, yy); yy += lh;
+    });
+    c.textAlign = "left";
+    return yy;
+  }
+  function whiteCard(top, h){
+    roundRect(c, CARDX, top, CARDW, h, 34);
+    c.fillStyle = "#ffffff"; c.fill();
+  }
+  function secTitle(t, top){
+    c.textAlign = "center"; c.fillStyle = "#5a5a5a";
+    c.font = "bold 28px " + F;
+    c.fillText(t, CX, top + 56);
+    c.textAlign = "left";
+  }
+
+  /* ================= 一、量高度 ================= */
+
+  var headBase = 96;
+  var mTop = 132;
+
+  var nameFont = "bold 80px " + F;
+  var nameBase = mTop + 116;
+  var tagTop = nameBase + 30;
+  var TAGH = 58;
+  var subBase = tagTop + TAGH + 44;
+  var quoteTop = subBase + 26;
+
+  var QBX = CARDX + 40, QBW = CARDW - 80, QTXT = QBW - 72;
+  var qFont = "26px " + F, qLH = 38;
+  var qText = "「" + (QUOTES[mid] || "") + "」";
+  c.font = qFont;
+  var qLines = wrapFull(c, qText, QTXT);
+  var QBH = qLines.length * qLH + 52;
+
+  var anaFont = "23px " + F, aLH = 36;
+  var anaTop = quoteTop + QBH + 34;
+  var anaH = parH(ANALYSIS[mid] || "", anaFont, TW, aLH);
+  var mBottom = anaTop + anaH + 46;
+  var mH = mBottom - mTop;
+
+  var tagOf = function(d){ return (TAGS[d.id] && TAGS[d.id][0]) || d.name; };
+  var tags = [tagOf(second), tagOf(third), tagOf(fourth)];
+
+  /* 卡1：三个瞬间 */
+  var itFont = "21px " + F, itLH = 33, itGap = 20;
+  var moments = MOMENTS[mid] || [];
+  var itHs = moments.map(function(t){ return parH(t, itFont, TW - 66, itLH); });
+  var itSum = itHs.reduce(function(a, b){ return a + b; }, 0);
+  var s1Top = mBottom + GAP;
+  var s1H = 96 + itSum + itGap * moments.length + 22;
+
+  /* 卡2：嘴上 / 心里 */
+  var sayFont = "21px " + F, thinkFont = "bold 22px " + F;
+  var pairs = CONTRAST[mid] || [];
+  var pairLines = pairs.map(function(p){
+    return {
+      a: parLines("嘴上：「" + p[0] + "」", sayFont, TW - 92),
+      b: parLines("心里：" + p[1], thinkFont, TW - 92)
+    };
+  });
+  var pairHs = pairLines.map(function(o){
+    return o.a.length * 30 + 10 + o.b.length * 32;
+  });
+  var pairSum = pairHs.reduce(function(a, b){ return a + b; }, 0);
+  var s2Top = s1Top + s1H + GAP;
+  var s2H = 100 + pairSum + 26 * pairs.length + 22;
+
+  /* 卡3：开关 */
+  var sw = SWITCH[mid] || { t:"", c:"" };
+  var swFont = "22px " + F, swLH = 32, swW = TW - 132;
+  var swH1 = parH(sw.t, swFont, swW, swLH);
+  var swH2 = parH(sw.c, swFont, swW, swLH);
+  var s3Top = s2Top + s2H + GAP;
+  var s3H = 100 + swH1 + 30 + swH2 + 36;
+
+  /* 卡4：同时翘起来 */
+  var tlFont = "21px " + F, tlLH = 32;
+  var tpFont = "20px " + F, tpLH = 30;
+  var others = res.rank.slice(1, 4);
+  var oL = [], oHs = [];
+  others.forEach(function(d){
+    var l1 = parLines(TRAIT_LINE[d.id] || "", tlFont, TW - 16);
+    var l2 = parLines(TRAIT_MORE[d.id] || "", tlFont, TW - 16);
+    var l3 = parLines("· " + (TRAIT_TIP[d.id] || ""), tpFont, TW - 16);
+    oL.push([l1, l2, l3]);
+    oHs.push(40 + l1.length * tlLH + 4 + l2.length * tlLH + 6 + l3.length * tpLH);
+  });
+  var oSum = oHs.reduce(function(a, b){ return a + b; }, 0);
+  var s4Top = s3Top + s3H + GAP;
+  var s4H = 100 + oSum + 34 * others.length + 18;
+
+  /* 卡5：综合 */
+  var cmFont = "23px " + F, cmLH = 36;
+  var t2 = second.name, t3 = third.name;
+  var closeGap = (main.v - second.v) <= 4;
+  var combo =
+    (closeGap ? "你前两根线几乎一样高，不用急着分主次。" : "") +
+    "你的底色是" + main.name + "，外面裹着一层" + t2 + "，最底下压着" + t3 + "。" +
+    (COMBO_MID[mid] || "") + (MAIN_TIP[mid] || "");
+  var cmbH = parH(combo, cmFont, TW, cmLH);
+  var endFont = "bold 25px " + F;
+  var endH = parH(END_LINE[mid] || "", endFont, TW - 40, 36);
+  var s5Top = s4Top + s4H + GAP;
+  var s5H = 96 + cmbH + 24 + endH + 34;
+
+  /* 卡6：相处 */
+  var care = CARE[mid] || ["", "", ""];
+  var careFont = "20px " + F, careLH = 30, careW = TW - 108;
+  var careHs = care.map(function(t){ return parH(t, careFont, careW, careLH); });
+  var careSum = careHs.reduce(function(a, b){ return a + b; }, 0);
+  var s6Top = s5Top + s5H + GAP;
+  var s6H = 100 + careSum + 24 * care.length + 22;
+
+  /* 卡7：雷达 */
+  var s7Top = s6Top + s6H + GAP;
+  var s7H = 646;
+
+  /* 卡8：署名 */
+  var s8Top = s7Top + s7H + GAP;
+  var s8H = 118;
+
+  var H = s8Top + s8H + 44;
+
+  /* ================= 二、画 ================= */
+
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  cv.width = W * dpr;
-  cv.height = H * dpr;
+  if (W * H * dpr * dpr > 15000000) dpr = Math.sqrt(15000000 / (W * H));
+
+  cv.width = Math.round(W * dpr);
+  cv.height = Math.round(H * dpr);
   cv.style.width = "100%";
   cv.style.height = "auto";
-  var c = cv.getContext("2d");
-  c.setTransform(dpr,0,0,dpr,0,0);
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  var F = "-apple-system,'PingFang SC',sans-serif";
-  var main = res.rank[0], second = res.rank[1], third = res.rank[2];
-  var t2 = second.name, t3 = third.name;
-
-  // 底色
-  var g0 = c.createLinearGradient(0,0,0,H);
-  g0.addColorStop(0,"#fad6e0");
-  g0.addColorStop(1,"#f4bfd0");
-  roundRect(c,0,0,W,H,44);
+  var g0 = c.createLinearGradient(0, 0, 0, H);
+  g0.addColorStop(0, "#fad6e0");
+  g0.addColorStop(1, "#f4bfd0");
+  roundRect(c, 0, 0, W, H, 44);
   c.fillStyle = g0; c.fill();
 
+  c.textAlign = "center";
   c.fillStyle = "#b9808f";
   c.font = "30px " + F;
-  c.textAlign = "center";
-  c.fillText("你压着不让人看的那层，被算出来了", W/2, 96);
+  c.fillText("你压着不让人看的那层，被算出来了", CX, headBase);
 
-  // ===== 主卡 =====
-  var g1 = c.createLinearGradient(80,130,670,826);
-  g1.addColorStop(0,"#e98fa7");
-  g1.addColorStop(1,"#d9718d");
-  roundRect(c,44,136,W-88,690,34);
+  /* ===== 主卡 ===== */
+  var g1 = c.createLinearGradient(80, mTop, 670, mBottom);
+  g1.addColorStop(0, "#e98fa7");
+  g1.addColorStop(1, "#d9718d");
+  roundRect(c, CARDX, mTop, CARDW, mH, 34);
   c.fillStyle = g1; c.fill();
 
   c.fillStyle = "#ffffff";
-  c.font = "bold 80px " + F;
-  c.fillText(main.name, W/2, 262);
+  c.font = nameFont;
+  c.fillText(main.name, CX, nameBase);
 
-  var tagOf = function(d){ return (TAGS[d.id] && TAGS[d.id][0]) || d.name; };
-  var tags = [tagOf(second), tagOf(third), tagOf(res.rank[3])];
   c.font = "26px " + F;
-  var tw = tags.map(function(t){ return c.measureText(t).width + 50; });
-  var gap = 14, total = tw.reduce(function(a,b){ return a+b; }, 0) + gap * (tags.length - 1);
-  var sx = (W - total)/2;
+  var tws = tags.map(function(t){ return c.measureText(t).width + 50; });
+  var tgap = 14;
+  var tot = tws.reduce(function(a, b){ return a + b; }, 0) + tgap * (tags.length - 1);
+  var sx = (W - tot) / 2;
   tags.forEach(function(t, i){
-    roundRect(c, sx, 300, tw[i], 58, 29);
+    roundRect(c, sx, tagTop, tws[i], TAGH, TAGH / 2);
     c.fillStyle = "rgba(255,255,255,0.24)"; c.fill();
     c.fillStyle = "#ffffff";
-    c.fillText(t, sx + tw[i]/2, 339);
-    sx += tw[i] + gap;
+    c.fillText(t, sx + tws[i] / 2, tagTop + 38);
+    sx += tws[i] + tgap;
   });
 
-  c.font = "25px " + F;
+  c.font = "23px " + F;
   c.fillStyle = "rgba(255,255,255,0.92)";
-  c.fillText(main.name + "（主）+ " + tags.join(" + "), W/2, 414);
+  c.fillText(main.name + "（主）+ " + tags.join(" + "), CX, subBase);
 
-  roundRect(c, 84, 448, W-168, 96, 16);
+  roundRect(c, QBX, quoteTop, QBW, QBH, 16);
   c.fillStyle = "rgba(255,255,255,0.20)"; c.fill();
   c.fillStyle = "#ffffff";
-  c.font = "26px " + F;
-  wrapText(c, "「" + QUOTES[main.id] + "」", W/2, 496, W-190, 38, 2);
+  c.font = qFont;
+  var qy = quoteTop + 26 + qLH * 0.8;
+  qLines.forEach(function(l){ c.fillText(l, CX, qy); qy += qLH; });
 
-  c.fillStyle = "rgba(255,255,255,0.96)";
-  c.font = "23px " + F;
-  wrapText(c, ANALYSIS[main.id] || "", W/2, 672, 574, 36, 5);
+  parDraw(ANALYSIS[mid] || "", anaFont, TW, aLH, "rgba(255,255,255,0.96)", CARDX + 44, anaTop, "left");
 
-  // ===== 同时翘起来的还有 =====
-  roundRect(c, 44, 866, W-88, 480, 34);
-  c.fillStyle = "#ffffff"; c.fill();
-  c.fillStyle = "#5a5a5a";
-  c.font = "bold 28px " + F;
-  c.fillText("同时翘起来的还有", W/2, 920);
+  /* ===== 卡1：三个瞬间 ===== */
+  whiteCard(s1Top, s1H);
+  secTitle("你可能没注意到的三个瞬间", s1Top);
+  var iy = s1Top + 96;
+  moments.forEach(function(t, i){
+    c.textAlign = "left";
+    c.fillStyle = "#e0a2b5";
+    c.font = "bold 26px " + F;
+    c.fillText("0" + (i + 1), TX, iy + 26);
+    parDraw(t, itFont, TW - 66, itLH, "#4a4a4a", TX + 66, iy, "left");
+    iy += itHs[i] + itGap;
+  });
 
-  var marks = ["②","③","④"];
-  for (var i = 0; i < 3; i++){
-    var d = res.rank[i+1];
-    if (!d) break;
-    var y = 976 + i * 110;
+  /* ===== 卡2：嘴上 / 心里 ===== */
+  whiteCard(s2Top, s2H);
+  secTitle("嘴上说的，和心里想的", s2Top);
+  var ry = s2Top + 100;
+  pairs.forEach(function(p, i){
+    var o = pairLines[i];
+    c.textAlign = "left";
+    c.fillStyle = "#a8939a";
+    c.font = sayFont;
+    var ay = ry + 30 * 0.8;
+    o.a.forEach(function(l){ c.fillText(l, TX, ay); ay += 30; });
+    c.fillStyle = "#c2567a";
+    c.font = thinkFont;
+    var by = ry + o.a.length * 30 + 10 + 32 * 0.8;
+    o.b.forEach(function(l){ c.fillText(l, TX, by); by += 32; });
+    ry += pairHs[i] + 26;
+  });
+
+  /* ===== 卡3：开关 ===== */
+  whiteCard(s3Top, s3H);
+  secTitle("你的开关", s3Top);
+  var sy = s3Top + 100;
+  c.textAlign = "left";
+  c.fillStyle = "#d9678b";
+  c.font = "bold 22px " + F;
+  c.fillText("一碰就炸", TX, sy + 24);
+  parDraw(sw.t, swFont, swW, swLH, "#4a4a4a", TX + 132, sy, "left");
+  sy += swH1 + 30;
+  c.fillStyle = "#4a9c86";
+  c.font = "bold 22px " + F;
+  c.fillText("一哄就好", TX, sy + 24);
+  parDraw(sw.c, swFont, swW, swLH, "#4a4a4a", TX + 132, sy, "left");
+
+  /* ===== 卡4：同时翘起来 ===== */
+  whiteCard(s4Top, s4H);
+  secTitle("同时翘起来的还有", s4Top);
+  var oy = s4Top + 100;
+  var marks = ["②", "③", "④"];
+  others.forEach(function(d, i){
     c.textAlign = "left";
     c.fillStyle = "#3f3f3f";
     c.font = "bold 26px " + F;
-    c.fillText(marks[i] + " " + d.name, 88, y);
+    c.fillText(marks[i] + " " + d.name, TX, oy + 28);
     c.textAlign = "right";
     c.fillStyle = "#d9678b";
     c.font = "bold 25px " + F;
-    c.fillText(String(d.v), W - 88, y);
+    c.fillText(String(d.v), W - TX, oy + 28);
     c.textAlign = "left";
-    c.fillStyle = "#8a8a8a";
-    c.font = "21px " + F;
-    c.fillText(TRAIT_LINE[d.id] || "", 100, y + 32);
+
+    var yy = oy + 40;
+    var o = oL[i];
+    c.font = tlFont;
+    c.fillStyle = "#4a4a4a";
+    o[0].forEach(function(l){ c.fillText(l, TX, yy + tlLH * 0.8); yy += tlLH; });
+    yy += 4;
+    c.fillStyle = "#7a6a70";
+    o[1].forEach(function(l){ c.fillText(l, TX, yy + tlLH * 0.8); yy += tlLH; });
+    yy += 6;
     c.fillStyle = "#b08a97";
-    c.font = "20px " + F;
-    c.fillText("· " + (TRAIT_TIP[d.id] || ""), 100, y + 62);
-  }
+    c.font = tpFont;
+    o[2].forEach(function(l){ c.fillText(l, TX, yy + tpLH * 0.8); yy += tpLH; });
 
-  // ===== 综合 =====
-  roundRect(c, 44, 1386, W-88, 260, 34);
-  c.fillStyle = "#ffffff"; c.fill();
-  c.textAlign = "center";
-  c.fillStyle = "#5a5a5a";
-  c.font = "bold 28px " + F;
-  c.fillText("综合来看", W/2, 1440);
-  c.fillStyle = "#555555";
-  c.font = "23px " + F;
-  var closeGap = (res.rank[0].v - res.rank[1].v) <= 4;
-  var combo = (closeGap ? "你前两根线几乎一样高。" : "") + "你的底色是" + main.name +
-              "，外面裹着一层" + t2 + "，最底下压着" + t3 + "。" + (MAIN_TIP[main.id] || "");
-  wrapText(c, combo, W/2, 1544, 574, 36, 4);
+    oy += oHs[i] + 34;
+  });
 
-  // ===== 相处说明 =====
-  roundRect(c, 44, 1686, W-88, 320, 34);
-  c.fillStyle = "#ffffff"; c.fill();
-  c.fillStyle = "#5a5a5a";
-  c.font = "bold 28px " + F;
-  c.fillText("怎么和这种人相处", W/2, 1740);
-  var care = CARE[main.id] || ["", "", ""];
+  /* ===== 卡5：综合 ===== */
+  whiteCard(s5Top, s5H);
+  secTitle("综合来看", s5Top);
+  parDraw(combo, cmFont, TW, cmLH, "#555555", CARDX + 44, s5Top + 96, "left");
+  parDraw(END_LINE[mid] || "", endFont, TW - 40, 36, "#c2567a", CX, s5Top + 96 + cmbH + 24, "center");
+
+  /* ===== 卡6：相处 ===== */
+  whiteCard(s6Top, s6H);
+  secTitle("怎么和这种人相处", s6Top);
+  var cy = s6Top + 100;
   var labels = ["雷区", "怎么哄", "别做"];
-  for (var k = 0; k < 3; k++){
-    var yy = 1798 + k * 68;
+  care.forEach(function(t, k){
     c.textAlign = "left";
+    c.font = "bold 21px " + F;
     c.fillStyle = k === 2 ? "#c25a78" : "#8a6b76";
-    c.font = "bold 22px " + F;
-    c.fillText(labels[k], 88, yy);
-    c.fillStyle = "#555555";
-    c.font = "20px " + F;
-    c.fillText(care[k], 172, yy);
-  }
+    c.fillText(labels[k], TX, cy + 24);
+    parDraw(t, careFont, careW, careLH, "#555555", TX + 108, cy, "left");
+    cy += careHs[k] + 24;
+  });
 
-  // ===== 雷达 =====
-  roundRect(c, 44, 2046, W-88, 646, 34);
-  c.fillStyle = "#ffffff"; c.fill();
-  c.textAlign = "center";
-  c.fillStyle = "#5a5a5a";
-  c.font = "bold 28px " + F;
-  c.fillText("9维人格雷达", W/2, 2110);
-  drawRadar(c, W/2, 2424, 205, res);
+  /* ===== 卡7：雷达 ===== */
+  whiteCard(s7Top, s7H);
+  secTitle("9维人格雷达", s7Top);
+  drawRadar(c, CX, s7Top + 380, 205, res);
 
-  // ===== 署名 =====
+  /* ===== 卡8：署名 ===== */
   c.textAlign = "center";
   c.textBaseline = "alphabetic";
   c.fillStyle = "#a8657a";
   c.font = "bold 26px " + F;
-  c.fillText("@zhuzhuAnnie · 9维危险人格测试", W/2, 2756);
+  c.fillText("@zhuzhuAnnie · 9维危险人格测试", CX, s8Top + 40);
   c.fillStyle = "#bf8b9c";
   c.font = "23px " + F;
-  c.fillText("zhuzhuannie.github.io/personality-test", W/2, 2798);
+  c.fillText("zhuzhuannie.github.io/personality-test", CX, s8Top + 84);
 
   c.textAlign = "left";
 }
 
-function wrapText(c, text, cx, y, maxW, lineH, maxLines){
-  var chars = text.split("");
+var NO_LINE_START = "，。、；：！？）」』】…·%,.;:!?)]";
+function wrapFull(c, text, maxW){
+  var chars = String(text).split("");
   var lines = [], cur = "";
-  for (var i=0;i<chars.length;i++){
+  for (var i = 0; i < chars.length; i++){
     var test = cur + chars[i];
     if (c.measureText(test).width > maxW && cur){
-      lines.push(cur); cur = chars[i];
-      if (lines.length === maxLines - 1){ break; }
-    } else cur = test;
+      if (NO_LINE_START.indexOf(chars[i]) >= 0){
+        lines.push(cur + chars[i]);   // 标点不落行首，允许轻微溢出
+        cur = "";
+      } else {
+        lines.push(cur);
+        cur = chars[i];
+      }
+    } else {
+      cur = test;
+    }
   }
-  if (lines.length < maxLines) lines.push(cur);
-  var startY = y - (lines.length-1) * lineH / 2;
-  for (var j=0;j<lines.length;j++){
-    c.fillText(lines[j], cx, startY + j*lineH);
-  }
+  if (cur || !lines.length) lines.push(cur);
+  return lines;
 }
 
 function drawRadar(c, cx, cy, R, res){
