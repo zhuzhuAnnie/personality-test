@@ -48,11 +48,16 @@ body{
 .opt:active{transform:scale(.985);background:#fdf3f6;border-color:#eec2d0}
 .opt.sel{background:#fdeef2;border-color:#e79ab2;color:#b74e6d}
 
-.skip{
-  display:block; width:100%; margin:22px 0 0; padding:8px; background:none; border:0;
-  color:#c2a9b2; font-size:13px; font-family:inherit; cursor:pointer; letter-spacing:.5px;
+.qfoot{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:22px}
+.qback,.skip{
+  background:none; border:0; padding:8px 2px; margin:0;
+  color:#c2a9b2; font-size:13px; font-family:inherit; cursor:pointer;
+  letter-spacing:.5px; white-space:nowrap;
 }
-.skip:active{color:#a98d97}
+.qback{color:#b99aa5}
+.qback:active,.skip:active{color:#a98d97}
+.qback[disabled]{opacity:0; pointer-events:none}
+.skip{text-align:right; flex:1}
 .skip[disabled]{opacity:.35}
 
 /* ---------- 结果 ---------- */
@@ -79,7 +84,10 @@ body{
     <div class="bar"><i id="qbar"></i></div>
     <h2 class="qtext" id="qtext"></h2>
     <div class="opts" id="opts"></div>
-    <button class="skip" id="skipBtn" type="button">以上都不像 ›</button>
+    <div class="qfoot">
+      <button class="qback" id="backBtn" type="button" disabled>‹ 上一题</button>
+      <button class="skip" id="skipBtn" type="button">以上都不像 ›</button>
+    </div>
   </section>
 
   <!-- 结果 -->
@@ -704,9 +712,16 @@ function renderQ(){
     b.className = "opt";
     b.type = "button";
     b.textContent = o.t;
+    if (answers[idx] === i) b.className = "opt sel";   // 回填上次的选择
     b.onclick = function(){ pick(i); };
     box.appendChild(b);
   });
+  var bk = $("backBtn");
+  if (bk) bk.disabled = idx === 0;
+}
+
+function back(){
+  if (idx > 0){ idx--; renderQ(); }
 }
 
 function skip(){
@@ -721,6 +736,7 @@ function pick(i){
   var btns = $("opts").children;
   for (var k = 0; k < btns.length; k++) btns[k].classList.remove("sel");
   btns[i].classList.add("sel");
+  if (answers[idx] === -1 && skips > 0) skips--;   // 回头补答，把跳过的次数还回来
   answers[idx] = i;
   setTimeout(function(){
     if (idx < QUESTIONS.length - 1){ idx++; renderQ(); }
@@ -1196,6 +1212,7 @@ $("againBtn").onclick = function(){
   show("intro");
 };
 $("skipBtn").onclick = skip;
+$("backBtn").onclick = back;
 
 $("shareBtn").onclick = function(){
   var url = "https://zhuzhuannie.github.io/personality-test/";
